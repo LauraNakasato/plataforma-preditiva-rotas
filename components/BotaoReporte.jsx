@@ -1,18 +1,18 @@
-'use client';
 
+'use client';
 
 import { useEffect, useState } from 'react';
 import L from 'leaflet';
 
 // Categorias exibidas na primeira etapa do formulário.
 
-// O campo id é o valor que sera enviado ao supabase;
+// O campo id é o valor que será enviado ao supabase;
 const CATEGORIAS = [
     { id: 'alagamento', nome: 'Alagamento', icone: 'waves' },
     { id: 'chuva', nome: 'Chuva intensa', icone: 'cloud-rain' },
     { id: 'interdicao', nome: 'Via interditada', icone: 'cone' },
     { id: 'deslizamento', nome: 'Deslizamento', icone: 'mountain' },
-    { id: 'outro', nome: 'Outro problema', icone: 'more' },
+    { id: 'outro', nome: 'Outro', icone: 'more' },
 ];
 
 // ícones em svg
@@ -59,9 +59,9 @@ function IconeReporte({ nome, tamanho = 22 }) {
 
 /**
  * Interface de reporte de ocorrências.
-
+ *
  * - onEnviarReporte: função que recebe os dados preenchidos e os encaminha ao backend.
- *   sem a função o componente funciona em modo de teste.
+ *   Sem a função o componente funciona em modo de teste.
  */
 export default function BotaoReporte({
     map,
@@ -70,7 +70,6 @@ export default function BotaoReporte({
     emPerigo = false,
     onEnviarReporte,
 }) {
-
     const [aberto, setAberto] = useState(false);
     const [etapa, setEtapa] = useState('categorias');
     const [categoria, setCategoria] = useState(null);
@@ -83,9 +82,7 @@ export default function BotaoReporte({
     const [enviando, setEnviando] = useState(false);
     const [envioRealizado, setEnvioRealizado] = useState(false);
 
-
     // modo de seleção no mapa
-
     useEffect(() => {
         if (!map || !selecionandoLocal) return undefined;
 
@@ -135,12 +132,14 @@ export default function BotaoReporte({
                 const lng = posicao.coords.longitude;
                 setLocal({ lat, lng, origem: 'gps' });
                 setGpsCarregando(false);
+
                 if (map) {
                     map.setView([lat, lng], Math.max(map.getZoom(), 16), { animate: true });
                 }
             },
             (falha) => {
                 setGpsCarregando(false);
+
                 if (falha.code === 1) {
                     setErro('A permissão de localização foi negada. Você pode marcar o ponto diretamente no mapa.');
                 } else if (falha.code === 2) {
@@ -172,8 +171,7 @@ export default function BotaoReporte({
         setErro('');
     }
 
-
-    // A foto é enviado como File
+    // A foto é enviada como File
     async function enviarReporte(evento) {
         evento.preventDefault();
 
@@ -188,9 +186,9 @@ export default function BotaoReporte({
             categoria_nome: categoria?.nome || 'Outro problema',
             latitude: local.lat,
             longitude: local.lng,
-            origem_localizacao: local.origem, // 'gps' ou 'mapa'.
+            origem_localizacao: local.origem,
             descricao: descricao.trim(),
-            arquivo_foto: foto || null, // arquivo original não é uma URL ainda.
+            arquivo_foto: foto || null,
         };
 
         setErro('');
@@ -202,7 +200,7 @@ export default function BotaoReporte({
             return;
         }
 
-        // Com callback, passa os dados para onEnviarReport
+        // Com callback, passa os dados para onEnviarReporte
         try {
             setEnviando(true);
             await onEnviarReporte(dadosReporte);
@@ -237,7 +235,6 @@ export default function BotaoReporte({
 
     return (
         <div className="reporte-root">
-            
             <style>{ESTILOS_REPORTE}</style>
 
             {/* Botão principal que abre a gaveta de reporte */}
@@ -245,7 +242,10 @@ export default function BotaoReporte({
                 <button
                     type="button"
                     className={classeBotao}
-                    onClick={() => { setAberto(true); setEtapa(categoria ? 'formulario' : 'categorias'); }}
+                    onClick={() => {
+                        setAberto(true);
+                        setEtapa(categoria ? 'formulario' : 'categorias');
+                    }}
                     aria-label="Reportar ocorrência"
                 >
                     <IconeReporte nome="flag" tamanho={20} />
@@ -255,8 +255,13 @@ export default function BotaoReporte({
 
             {selecionandoLocal && (
                 <div className="reporte-instrucao-mapa">
-                    <span><IconeReporte nome="pin" tamanho={18} /> Toque no mapa para marcar o local da ocorrência</span>
-                    <button type="button" onClick={() => setSelecionandoLocal(false)}>Cancelar</button>
+                    <span>
+                        <IconeReporte nome="pin" tamanho={18} />
+                        Toque no mapa para marcar o local da ocorrência
+                    </span>
+                    <button type="button" onClick={() => setSelecionandoLocal(false)}>
+                        Cancelar
+                    </button>
                 </div>
             )}
 
@@ -270,8 +275,15 @@ export default function BotaoReporte({
                         aria-label="Fechar formulário de reporte"
                     />
 
-                    <section className="reporte-gaveta" role="dialog" aria-modal="true" aria-labelledby="reporte-titulo">
-                        <div className="reporte-alca" aria-hidden="true"><span /></div>
+                    <section
+                        className="reporte-gaveta"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="reporte-titulo"
+                    >
+                        <div className="reporte-alca" aria-hidden="true">
+                            <span />
+                        </div>
 
                         <header className="reporte-cabecalho">
                             <div>
@@ -281,13 +293,14 @@ export default function BotaoReporte({
                                     {etapa === 'formulario' && 'Detalhes da ocorrência'}
                                     {etapa === 'concluido' && (envioRealizado ? 'Reporte enviado!' : 'Alerta enviado!')}
                                 </h2>
-                                <p className="reporte-subtitulo">
-                                    {etapa === 'concluido' && (envioRealizado
-                                        ? 'O reporte foi encaminhado para análise.'
-                                        : '')}
-                                </p>    
                             </div>
-                            <button type="button" className="reporte-fechar" onClick={fechar} aria-label="Fechar">
+
+                            <button
+                                type="button"
+                                className="reporte-fechar"
+                                onClick={fechar}
+                                aria-label="Fechar"
+                            >
                                 <IconeReporte nome="close" tamanho={20} />
                             </button>
                         </header>
@@ -302,42 +315,65 @@ export default function BotaoReporte({
                                         className="reporte-categoria"
                                         onClick={() => selecionarCategoria(item)}
                                     >
-                                        <span className="reporte-categoria-icone"><IconeReporte nome={item.icone} tamanho={25} /></span>
+                                        <span className="reporte-categoria-icone">
+                                            <IconeReporte nome={item.icone} tamanho={25} />
+                                        </span>
                                         <span>{item.nome}</span>
                                     </button>
                                 ))}
                             </div>
                         )}
 
-                        {/* localização, descrição e foto  */}
+                        {/* localização, descrição e foto */}
                         {etapa === 'formulario' && (
                             <form className="reporte-formulario" onSubmit={enviarReporte}>
-                                <button type="button" className="reporte-voltar" onClick={voltarCategorias}>
-                                    <IconeReporte nome="back" tamanho={17} /> Alterar categoria
+                                <button
+                                    type="button"
+                                    className="reporte-voltar"
+                                    onClick={voltarCategorias}
+                                >
+                                    <IconeReporte nome="back" tamanho={17} />
+                                    Alterar categoria
                                 </button>
 
                                 <div className="reporte-categoria-escolhida">
-                                    <span className="reporte-categoria-icone"><IconeReporte nome={categoria?.icone || 'more'} tamanho={22} /></span>
-                                    <span><small>TIPO DE OCORRÊNCIA</small><strong>{categoria?.nome || 'Outro problema'}</strong></span>
+                                    <span className="reporte-categoria-icone">
+                                        <IconeReporte nome={categoria?.icone || 'more'} tamanho={22} />
+                                    </span>
+                                    <span>
+                                        <small>TIPO DE OCORRÊNCIA</small>
+                                        <strong>{categoria?.nome || 'Outro problema'}</strong>
+                                    </span>
                                 </div>
 
                                 <div className="reporte-campo-grupo">
-                                    
                                     <div className="reporte-acoes-local">
-                                        <button type="button" className="reporte-acao-local" onClick={usarGPS} disabled={gpsCarregando}>
+                                        <button
+                                            type="button"
+                                            className="reporte-acao-local"
+                                            onClick={usarGPS}
+                                            disabled={gpsCarregando}
+                                        >
                                             <IconeReporte nome="gps" tamanho={18} />
                                             {gpsCarregando ? 'Localizando...' : 'Usar minha localização'}
                                         </button>
-                                        <button type="button" className="reporte-acao-local" onClick={iniciarSelecaoNoMapa}>
+
+                                        <button
+                                            type="button"
+                                            className="reporte-acao-local"
+                                            onClick={iniciarSelecaoNoMapa}
+                                        >
                                             <IconeReporte nome="pin" tamanho={18} />
                                             Marcar no mapa
                                         </button>
                                     </div>
+
                                     {local ? (
                                         <div className="reporte-local-confirmado">
                                             <IconeReporte nome="pin" tamanho={17} />
                                             <span>
-                                                Local marcado ({local.origem === 'gps' ? 'GPS' : 'mapa'}): {local.lat.toFixed(5)}, {local.lng.toFixed(5)}
+                                                Local marcado ({local.origem === 'gps' ? 'GPS' : 'mapa'}):
+                                                {' '}{local.lat.toFixed(5)}, {local.lng.toFixed(5)}
                                             </span>
                                         </div>
                                     ) : (
@@ -346,7 +382,9 @@ export default function BotaoReporte({
                                 </div>
 
                                 <div className="reporte-campo-grupo">
-                                    <label htmlFor="reporte-descricao">Descrição <span>(opcional)</span></label>
+                                    <label htmlFor="reporte-descricao">
+                                        Descrição <span>(opcional)</span>
+                                    </label>
                                     <textarea
                                         id="reporte-descricao"
                                         rows={3}
@@ -355,28 +393,45 @@ export default function BotaoReporte({
                                         value={descricao}
                                         onChange={(evento) => setDescricao(evento.target.value)}
                                     />
-                                    <small className="reporte-contador">{descricao.length}/300</small>
+                                    <small className="reporte-contador">
+                                        {descricao.length}/300
+                                    </small>
                                 </div>
 
                                 <div className="reporte-campo-grupo">
-                                    <label htmlFor="reporte-foto">Foto <span>(opcional)</span></label>
+                                    <label htmlFor="reporte-foto">
+                                        Foto <span>(opcional)</span>
+                                    </label>
                                     <label className="reporte-arquivo" htmlFor="reporte-foto">
                                         <IconeReporte nome="camera" tamanho={19} />
                                         <span>{foto ? foto.name : 'Adicionar uma foto'}</span>
-                                        <input id="reporte-foto" type="file" accept="image/*" onChange={(evento) => setFoto(evento.target.files?.[0] || null)} />
+                                        <input
+                                            id="reporte-foto"
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={(evento) => setFoto(evento.target.files?.[0] || null)}
+                                        />
                                     </label>
-                                    
                                 </div>
 
-                                {erro && <p className="reporte-erro" role="alert">{erro}</p>}
-
-                                <button type="submit" className="reporte-enviar" disabled={enviando}>
-                                    {enviando ? 'Enviando...' : (onEnviarReporte ? 'Enviar reporte' : 'Enviar')}
-                                </button>
-                                {!onEnviarReporte && (
-                                    <p className="reporte-nota">
-                                        
+                                {erro && (
+                                    <p className="reporte-erro" role="alert">
+                                        {erro}
                                     </p>
+                                )}
+
+                                <button
+                                    type="submit"
+                                    className="reporte-enviar"
+                                    disabled={enviando}
+                                >
+                                    {enviando
+                                        ? 'Enviando...'
+                                        : (onEnviarReporte ? 'Enviar reporte' : 'Enviar')}
+                                </button>
+
+                                {!onEnviarReporte && (
+                                    <p className="reporte-nota"></p>
                                 )}
                             </form>
                         )}
@@ -385,11 +440,20 @@ export default function BotaoReporte({
                         {etapa === 'concluido' && (
                             <div className="reporte-sucesso">
                                 <div className="reporte-sucesso-icone">✓</div>
-                                <h3>{envioRealizado ? 'Reporte enviado!' : 'Alerta enviado!'}</h3>
-                                <p>{envioRealizado
-                                    ? 'O reporte foi encaminhado para a etapa de análise.'
-                                    : 'Obrigado pela contribuição!'}</p>
-                                <button type="button" className="reporte-enviar" onClick={reiniciar}>Fechar janela</button>
+
+                                <p>
+                                    {envioRealizado
+                                        ? 'Seu relato já está disponível no mapa e poderá passar por análise da equipe.'
+                                        : 'Obrigado pela contribuição!'}
+                                </p>
+
+                                <button
+                                    type="button"
+                                    className="reporte-enviar"
+                                    onClick={reiniciar}
+                                >
+                                    Fechar janela
+                                </button>
                             </div>
                         )}
                     </section>
@@ -399,9 +463,7 @@ export default function BotaoReporte({
     );
 }
 
-// CSS 
-
-
+// CSS
 
 const ESTILOS_REPORTE = `
 /* Área principal do botão e da gaveta. */

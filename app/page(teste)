@@ -1,40 +1,90 @@
+// Indica que este componente será executado no lado do cliente.
+// Isso permite utilizar recursos interativos do React, como o useState.
 "use client";
 
+// Importa o hook useState do React, utilizado para criar e controlar
+// estados que podem mudar durante a utilização da página.
 import { useState } from "react";
+
+// Importa o componente responsável por exibir a interface de alertas
+// de enchentes, juntamente com o tipo AlertaEnchente.
+// O alias @ representa um caminho configurado para acessar arquivos do projeto.
 import InterfaceEnchentes, {
   type AlertaEnchente,
 } from "@/components/InterfaceEnchentes";
 
-// exemplo de alerta
-
+// EXEMPLO DE ALERTA:
+// Cria uma lista com dados fictícios para demonstrar
+// como os alertas de enchentes serão apresentados na interface.
 const alertasExemplo: AlertaEnchente[] = [
   {
+    // Identificador único do alerta.
     id: "exemplo-1",
+
+    // Título que será exibido para identificar o alerta.
     titulo: "Alerta de exemplo",
+
+    // Local onde a situação de risco foi identificada.
     local: "Local x",
+
+    // Descrição com informações sobre a ocorrência.
     descricao: "Defesa civil informa regiões de alagamento em região y",
+
+    // Classificação do nível de gravidade do alerta.
     nivel: "moderado",
   },
 ];
 
+// Define e exporta o componente principal da página de testes.
+// Ele permite visualizar e testar a interface de alertas de enchentes.
 export default function PaginaTesteInterface() {
+
+  // Cria o estado modoChuva, inicialmente definido como false.
+  // Ele controla se o modo de chuva está ativado ou desativado.
+  // setModoChuva é a função responsável por alterar esse estado.
   const [modoChuva, setModoChuva] = useState(false);
+
+  // Cria o estado aviso, inicialmente sem nenhuma mensagem.
+  // Ele pode armazenar um texto de aviso ou permanecer como null.
+  // setAviso permite atualizar o conteúdo desse aviso.
   const [aviso, setAviso] = useState<string | null>(null);
 
-
   return (
+    // Elemento principal da página.
+    // Utiliza Flexbox para centralizar o conteúdo horizontalmente.
+    // Ocupa pelo menos toda a altura da tela e possui fundo cinza.
+    // Em telas médias, também centraliza verticalmente e adiciona espaçamento.
     <main className="flex min-h-screen justify-center bg-slate-200 md:items-center md:p-6">
 
-      
+      {/* Área que simula a tela de um dispositivo móvel.
+          Possui largura máxima de 430 pixels, altura mínima de 640 pixels
+          e impede que elementos ultrapassem seus limites.
+          Em telas médias, recebe altura fixa, bordas arredondadas
+          e sombra para representar visualmente um celular. */}
       <div className="relative h-[100dvh] min-h-[640px] w-full max-w-[430px] overflow-hidden bg-slate-100 md:h-[780px] md:rounded-3xl md:shadow-2xl">
+
+        {/* Espaço reservado para a exibição futura do mapa.
+            O elemento fica centralizado verticalmente e apresenta
+            um texto temporário indicando onde o mapa será inserido. */}
         <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 text-center text-slate-400">
           <p className="text-sm font-semibold">Espaço pro mapa</p>
         </div>
 
+        {/* Renderiza a interface responsável pelos alertas de enchentes.
+            As propriedades abaixo enviam os estados e os dados necessários
+            para que o componente funcione corretamente. */}
         <InterfaceEnchentes
+          // Informa se o modo de chuva está ativado.
           modoChuva={modoChuva}
+
+          // Envia a função que permite ao componente alterar
+          // o estado do modo de chuva.
           aoAlternarModoChuva={setModoChuva}
+
+          // Envia a lista de alertas de exemplo para exibição.
           alertas={alertasExemplo}
+
+          // Envia a mensagem de aviso atual, caso exista.
           aviso={aviso}
         />
       </div>

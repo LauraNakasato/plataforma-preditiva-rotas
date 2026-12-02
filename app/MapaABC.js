@@ -941,8 +941,8 @@ function textoInstrucaoPt(instr) {
         // Caso contrário, orienta o usuário a continuar em frente.
         case 'Fork':
             return `${lado
-                    ? `Na bifurcação, mantenha-se à ${lado}`
-                    : 'Na bifurcação, continue em frente'
+                ? `Na bifurcação, mantenha-se à ${lado}`
+                : 'Na bifurcação, continue em frente'
                 }${em}`;
 
         // Indica que o usuário deve acessar uma via de entrada,
@@ -1761,6 +1761,7 @@ export default function MapaABC() {
 
     // Armazena a instância principal do mapa Leaflet.
     const mapRef = useRef(null);
+    const [mapaInstancia, setMapaInstancia] = useState(null);
 
     // Armazena o controle responsável pelo cálculo das rotas.
     const routingRef = useRef(null);
@@ -2454,6 +2455,7 @@ export default function MapaABC() {
 
         // Armazena a instância criada na referência do React.
         mapRef.current = map;
+        setMapaInstancia(map);
 
 
         // ───────────────────────── ORGANIZAÇÃO DAS CAMADAS ─────────────────────────
@@ -2467,8 +2469,11 @@ export default function MapaABC() {
         map.createPane('mista').style.zIndex = 450;
 
 
-        // Cria uma camada para representar as zonas de risco.
+        // Cria uma camada para representar as zonas de risco automáticas.
         const camadaZonas = L.layerGroup().addTo(map);
+
+        // Cria uma camada independente para os reportes comunitários.
+        const camadaReportesComunitarios = L.layerGroup().addTo(map);
 
         // Cria e adiciona as camadas utilizadas para organizar
         // os marcadores, rotas, rótulos e trechos de transporte público.
@@ -2706,57 +2711,164 @@ export default function MapaABC() {
                 .from('zonas_risco')
                 .select('*');
 
-            // Verifica se o componente foi desmontado,
-            // se ocorreu algum erro ou se não existem dados.
-            if (cancelado || error || !data) return;
+            if (error) {
+                console.error('Erro ao buscar zonas de risco:', error);
+                return;
+            }
 
+            const zonasValidas = (data || [])
+                .filter(zona => {
+                    if (zona.latitude == null || zona.longitude == null) {
+                        return false;
+                    }
 
-            // ───────────────────────── TRATAMENTO DOS DADOS RECEBIDOS ─────────────────────────
+                    const lat = Number(zona.latitude);
+                    const lng = Number(zona.longitude);
 
-            // Organiza os registros retornados pelo Supabase.
-            const zonas = data
+                    return (
+                        Number.isFinite(lat) &&
+                        Number.isFinite(lng) &&
+                        lat >= -90 &&
+                        lat <= 90 &&
+                        lng >= -180 &&
+                        lng <= 180
+                    );
+                })
+                .map(zona => ({
+                    ...zona,
+                    lat: Number(zona.latitude),
+                    lng: Number(zona.longitude)
+                }));
 
-                // Converte latitude e longitude para números decimais.
-                .map((z) => ({
-                    ...z,
-                    lat: parseFloat(z.latitude),
-                    lng: parseFloat(z.longitude)
-                }))
+            if (cancelado) return;
 
-                // Remove registros que não possuem coordenadas numéricas válidas.
-                .filter((z) => (
-                    Number.isFinite(z.lat) &&
-                    Number.isFinite(z.lng)
-                ));
+            camadaZonas.clearLayers();
 
+            zonasRiscoRef.current = zonasValidas;
 
-            // Armazena as zonas válidas na referência da aplicação.
-            zonasRiscoRef.current = zonas;
-
+            if (!zonasValidas.length) {
+                console.info('Nenhuma zona de risco válida encontrada.');
+                return;
+            }
 
             // ───────────────────────── DESENHO DAS ZONAS NO MAPA ─────────────────────────
 
-            // Percorre todas as zonas cadastradas para representá-las visualmente.
-            zonas.forEach((z) => {
+            zonasValidas.forEach((z) => {
+                const origem = z.origem || 'manual';
 
-                // Cria um círculo ao redor das coordenadas da zona.
-                // O raio corresponde ao limite de risco configurado.
+                const ehTeste = origem === 'teste_integracao';
+                const ehCemaden = origem === 'cemaden';
+
+                const cor = ehTeste ? '#2563eb' : '#dc2626';
+
+                const titulo = ehTeste
+                    ? 'TESTE DE INTEGRAÇÃO — não representa risco real'
+                    : ehCemaden
+                        ? 'Alerta automático CEMADEN'
+                        : 'Zona de Alagamento — registro manual';
+
                 L.circle(
                     [z.lat, z.lng],
                     {
-                        color: 'red',
-                        fillColor: '#f03',
+                        color: cor,
+                        fillColor: cor,
                         fillOpacity: 0.5,
                         radius: RAIO_RISCO_M
                     }
                 )
-
-                    // Adiciona uma mensagem explicativa ao clicar no círculo.
-                    .bindPopup('⚠️ Zona de Alagamento')
-
-                    // Adiciona o círculo à camada de zonas de risco do mapa.
+                    .bindPopup(titulo)
                     .addTo(camadaZonas);
             });
+        })();
+
+        // ───────────────────── REPORTES COMUNITÁRIOS ─────────────────────
+
+        (async () => {
+
+            // Busca somente reportes ativos, publicados no mapa.
+            const { data, error } = await supabase
+                .from('community_reports')
+                .select(`
+            id,
+            lat,
+            lng,
+            tipo_incidente,
+            descricao,
+            created_at
+        `)
+                .eq('ativo', true)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                console.error('Erro ao buscar reportes comunitários:', error);
+                return;
+            }
+
+            const reportesValidos = (data || [])
+                .filter(reporte => {
+                    const lat = Number(reporte.lat);
+                    const lng = Number(reporte.lng);
+
+                    return (
+                        reporte.lat != null &&
+                        reporte.lng != null &&
+                        Number.isFinite(lat) &&
+                        Number.isFinite(lng) &&
+                        lat >= -90 &&
+                        lat <= 90 &&
+                        lng >= -180 &&
+                        lng <= 180
+                    );
+                })
+                .map(reporte => ({
+                    ...reporte,
+                    lat: Number(reporte.lat),
+                    lng: Number(reporte.lng)
+                }));
+
+            if (cancelado) return;
+
+            camadaReportesComunitarios.clearLayers();
+
+            reportesValidos.forEach(reporte => {
+
+                // Cria o conteúdo do popup sem interpretar a descrição como HTML.
+                const conteudo = document.createElement('div');
+
+                const titulo = document.createElement('strong');
+                titulo.textContent = `📍 ${reporte.tipo_incidente}`;
+
+                const descricao = document.createElement('p');
+                descricao.textContent =
+                    reporte.descricao || 'Sem descrição adicional.';
+
+                const dataRegistro = document.createElement('small');
+                dataRegistro.textContent = new Date(
+                    reporte.created_at
+                ).toLocaleString('pt-BR');
+
+                conteudo.appendChild(titulo);
+                conteudo.appendChild(descricao);
+                conteudo.appendChild(dataRegistro);
+
+                // Marcador individual do reporte comunitário.
+                L.circleMarker(
+                    [reporte.lat, reporte.lng],
+                    {
+                        radius: 8,
+                        color: '#1d4ed8',
+                        fillColor: '#3b82f6',
+                        fillOpacity: 0.9,
+                        weight: 2
+                    }
+                )
+                    .bindPopup(conteudo)
+                    .addTo(camadaReportesComunitarios);
+            });
+
+            console.info(
+                `Reportes comunitários carregados: ${reportesValidos.length}`
+            );
 
         })();
 
@@ -4526,15 +4638,52 @@ export default function MapaABC() {
                     </button>
                 )}
 
-                <BotaoReporte 
-                    map={mapRef.current} 
-                    fase={fase} 
-                    listaAberta={listaAberta} 
+                <BotaoReporte
+                    map={mapaInstancia}
+                    fase={fase}
+                    listaAberta={listaAberta}
                     emPerigo={emPerigo}
                     onEnviarReporte={async (dados) => {
-                        // Ponto de integração com o back-end
-                        console.log("Payload recebido pelo Front-end:", dados);
+                        const formData = new FormData();
+
+                        formData.append('latitude', String(dados.latitude));
+                        formData.append('longitude', String(dados.longitude));
+
+                        formData.append(
+                            'categoria',
+                            String(dados.categoria_nome || dados.categoria || '')
+                        );
+
+                        formData.append(
+                            'descricao',
+                            String(dados.descricao || '')
+                        );
+
+                        if (dados.arquivo_foto) {
+                            formData.append('foto', dados.arquivo_foto);
+                        }
+
+                        const resposta = await fetch('/api/reportes', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const resultado = await resposta.json();
+
+                        if (!resposta.ok) {
+                            throw new Error(
+                                resultado.erro || 'Não foi possível registrar o relato.'
+                            );
+                        }
+
+                        console.info(
+                            'Relato enviado para moderação:',
+                            resultado.relato?.id
+                        );
+
+                        return resultado.relato;
                     }}
+
                 />
 
                 {/* Botão para alternar entre visão superior 2D e visão imersiva 3D. */}
