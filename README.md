@@ -197,7 +197,33 @@ pip install -r requirements.txt
 | **Forçar Modo Mock no Supabase** | `poetry run python main.py --once --mock-supabase` | `py main.py --once --mock-supabase` |
 | **Caminho Personalizado do PDF** | `poetry run python main.py --once --pdf-path relatorio.pdf` | `py main.py --once --pdf-path relatorio.pdf` |
 | **Executar Sem Gerar PDF** | `poetry run python main.py --once --sem-pdf` | `py main.py --once --sem-pdf` |
+| **Testar Alerta Real com Limiar Reduzido (`1 mm`)** | `poetry run python main.py --once --sem-pdf --tolerancia 1.0` | `py main.py --once --sem-pdf --tolerancia 1.0` |
 | **Executar com `.env` Customizado** | `poetry run python main.py --env-file .env.prod` | `py main.py --env-file .env.prod` |
+
+---
+
+### 3. Monitoramento 24/7 no GitHub Actions & Teste de 1 mm
+
+O serviço `alert_service` roda automaticamente na nuvem pelo workflow [`.github/workflows/monitor-cemaden.yml`](.github/workflows/monitor-cemaden.yml):
+* **Agendamento contínuo (`schedule`):** executa `python alert_service/main.py --once --sem-pdf` automaticamente **a cada 15 minutos** (`*/15 * * * *`), sem custos de servidor em repositórios públicos.
+* **Auto-seed das 16 regiões:** na primeira execução após rodar [`alert_service/seed.sql`](alert_service/seed.sql) no SQL Editor do Supabase, o script cadastra automaticamente todas as 16 regiões de [`documentacao/vulnerabilidade_alagamentos_santo_andre.csv`](documentacao/vulnerabilidade_alagamentos_santo_andre.csv) (incluindo os 9 polos extraídos da base oficial da Defesa Civil `2025_inundacoes.json`) com `status='normal'`.
+* **Secrets obrigatórios no GitHub (`Settings → Secrets and variables → Actions`):** `CEMADEN_EMAIL`, `CEMADEN_PASSWORD`, `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
+* **Teste controlado com `1 mm` de chuva (`--tolerancia 1.0`):**
+  * Como em dias sem tempestade os pontos reais exigem `15 mm`, `20 mm` ou `25 mm` para acionar alerta, foi criada a flag opcional `--tolerancia <mm>` (também disponível como campo **`tolerancia`** ao clicar em **Actions → Monitoramento CEMADEN -> Supabase → Run workflow**).
+  * Ela sobrescreve **apenas em memória** o limiar de todos os pontos (ex.: `1.0`), preservando intacto o arquivo CSV. Qualquer garoa real captada pelo CEMADEN acima de `1 mm` aciona `status='alerta'` no Supabase e acende os círculos vermelhos ao vivo no mapa via Realtime.
+  * Para encerrar o teste e normalizar todas as regiões de volta para `status='normal'`, basta rodar novamente o workflow (ou `py main.py --once --sem-pdf`) com o campo `tolerancia` vazio.
+
+---
+
+### 4. Deploy do Aplicativo Web na Vercel
+
+1. Acesse [vercel.com](https://vercel.com), entre com sua conta do GitHub e clique em **Add New → Project**.
+2. Importe o repositório `plataforma-preditiva-rotas` (o framework **Next.js** é detectado automaticamente).
+3. Em **Environment Variables**, cadastre as 3 variáveis obrigatórias (Production / Preview):
+   * `NEXT_PUBLIC_SUPABASE_URL` = URL do seu projeto Supabase
+   * `NEXT_PUBLIC_SUPABASE_ANON_KEY` = chave pública (`sb_publishable_...`)
+   * `SUPABASE_SERVICE_ROLE_KEY` = chave privada (`sb_secret_...`)
+4. Clique em **Deploy**. A Vercel gera automaticamente uma URL **HTTPS**, liberando a geolocalização/GPS real nos celulares.
 
 *Para mais detalhes dos parâmetros e estrutura do serviço, consulte o [README do alert_service](alert_service/README.md).*
 

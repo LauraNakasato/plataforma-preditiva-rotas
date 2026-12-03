@@ -127,6 +127,30 @@ poetry run python main.py --once --cemaden-email "seu_email@exemplo.com" --cemad
 poetry run python main.py --once --cemaden-token "seu_token_jwt_aqui"
 ```
 
+### 12. Teste Real com Limiar Reduzido (`--tolerancia 1.0`)
+Permite testar o disparo real de `status='alerta'` no Supabase (e o acendimento dos círculos vermelhos no mapa ao vivo) mesmo com chuvas fracas captadas pelo CEMADEN, **sem alterar os valores reais (`15`/`20`/`25 mm`) do CSV**:
+```bash
+# Ativa alertas em qualquer região com >= 1.0 mm na leitura real do CEMADEN
+py main.py --once --sem-pdf --tolerancia 1.0
+
+# Volta tudo ao normal aplicando novamente as tolerâncias reais do CSV
+py main.py --once --sem-pdf
+```
+
+---
+
+## ☁️ Execução Automática no GitHub Actions
+
+O workflow [`.github/workflows/monitor-cemaden.yml`](../.github/workflows/monitor-cemaden.yml) executa o `alert_service` na nuvem de forma autônoma:
+1. **Agendamento automático:** roda a cada **15 minutos** (`*/15 * * * *`) usando Python 3.12 nativo (sem dependências externas).
+2. **Disparo manual (`workflow_dispatch`):** permite acionar manualmente pela aba **Actions** do GitHub, inclusive informando o campo opcional `tolerancia` (ex.: `1.0`) para testes ao vivo ou `mock_supabase: true` para simulação.
+3. **Auto-seed:** após criar as tabelas uma única vez com [`seed.sql`](seed.sql), o script cadastra automaticamente as 16 regiões vulneráveis do CSV na tabela `public.zonas_risco` com `status='normal'`.
+4. **Secrets necessários em `Settings → Secrets and variables → Actions`:**
+   - `CEMADEN_EMAIL`
+   - `CEMADEN_PASSWORD`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+
 ---
 
 ## 📋 Tabela Resumo dos Parâmetros de Linha de Comando (CLI)
@@ -137,7 +161,8 @@ poetry run python main.py --once --cemaden-token "seu_token_jwt_aqui"
 | `--simular` | Flag (booleano) | `False` | Simula medições pluviométricas sem fazer chamadas à API do CEMADEN. |
 | `--intervalo <min>` | Inteiro | `10` | Intervalo em minutos entre cada verificação contínua. |
 | `--raio <km>` | Float | `3.0` | Raio de influência espacial entre pluviômetro e ponto vulnerável. |
-| `--mock-supabase` | Flag (booleano) | `True` | Simula os `INSERT`s na tabela `zonas_risco` sem exigir permissão de escrita. |
+| `--tolerancia <mm>` | Float | `None` (CSV) | Sobrescreve em memória a tolerância de chuva (ex.: `1.0`) para testes sem editar o CSV. |
+| `--mock-supabase` | Flag (booleano) | `True` | Simula atualizações na tabela `zonas_risco` sem exigir permissão de escrita. |
 | `--pdf-path <caminho>` | String | `relatorio_alertas.pdf` | Caminho do arquivo PDF gerado. |
 | `--sem-pdf` | Flag (booleano) | `False` | Desativa a criação do arquivo PDF. |
 | `--cemaden-email <email>` | String | `.env` | Email para login automático no SGAA do CEMADEN. |
