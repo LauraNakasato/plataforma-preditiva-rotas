@@ -1,6 +1,7 @@
 "use client";
 
 import BotaoReporte from '../components/BotaoReporte';
+import { compressImageToWebP } from '../utils/imageCompressor';
 
 // Importa os hooks do React utilizados para controlar estados,
 // executar efeitos, guardar referências e memorizar funções.
@@ -4659,8 +4660,15 @@ export default function MapaABC() {
                             String(dados.descricao || '')
                         );
 
+                        // Se houver foto, realiza a compressão em WebP no navegador antes de enviar
                         if (dados.arquivo_foto) {
-                            formData.append('foto', dados.arquivo_foto);
+                            try {
+                                const fotoWebP = await compressImageToWebP(dados.arquivo_foto);
+                                formData.append('foto', fotoWebP);
+                            } catch (errFoto) {
+                                console.warn('Erro na compressão WebP, enviando foto original:', errFoto);
+                                formData.append('foto', dados.arquivo_foto);
+                            }
                         }
 
                         const resposta = await fetch('/api/reportes', {
@@ -4668,7 +4676,7 @@ export default function MapaABC() {
                             body: formData
                         });
 
-                        const resultado = await resposta.json();
+                        const resultado = await resposta.json().catch(() => ({}));
 
                         if (!resposta.ok) {
                             throw new Error(

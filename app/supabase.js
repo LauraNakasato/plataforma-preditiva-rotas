@@ -3,17 +3,19 @@
 // e o banco de dados e os serviços do Supabase.
 import { createClient } from '@supabase/supabase-js';
 
-// Armazena a URL do projeto no Supabase.
-// Ela identifica qual projeto será acessado pela aplicação.
-const supabaseUrl = 'https://dzhfqsftxdkauwgrxgdf.supabase.co';
+// Obtém a URL e a chave pública do projeto a partir das variáveis de ambiente do Next.js.
+// Operações administrativas no servidor devem utilizar src/lib/supabase/admin.js.
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
-// Armazena a chave pública (publishable key) do projeto.
-// Essa chave permite que a aplicação se conecte ao Supabase.
-// As permissões de acesso aos dados devem ser controladas
-// pelas políticas de segurança configuradas no banco de dados (RLS).
-const supabaseKey = 'sb_publishable_ZBEoCCMdz62UE_6HQEGQPg_93RWIrvR';
+if (!supabaseUrl || !supabaseKey) {
+    console.warn('[Supabase] Aviso: Variáveis de ambiente NEXT_PUBLIC_SUPABASE_URL ou NEXT_PUBLIC_SUPABASE_ANON_KEY não configuradas.');
+}
 
 // Cria e exporta a instância do cliente Supabase.
-// Assim, outros arquivos do projeto podem importar essa instância
-// para consultar, inserir, atualizar ou excluir dados do banco.
-export const supabase = createClient(supabaseUrl, supabaseKey);
+// Utiliza fallback de placeholder neutro para evitar quebras estáticas de compilação
+// caso o ambiente ainda não tenha sido injetado.
+export const supabase = createClient(
+    supabaseUrl || 'https://placeholder.supabase.co',
+    supabaseKey || 'placeholder'
+);
