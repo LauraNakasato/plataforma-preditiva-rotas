@@ -5,7 +5,7 @@ import { supabaseAdmin } from '../../../src/lib/supabase/admin';
 
 export const runtime = 'nodejs';
 
-const BUCKET = 'community-reports-pending';
+const BUCKET = 'Reportes_app';
 const LIMITE_FOTO = 5 * 1024 * 1024;
 const VALIDADE_REPORTE_HORAS = 4;
 
@@ -71,8 +71,9 @@ export async function POST(request) {
         }
 
         let fotoPath = null;
+        let fotoUrl = null;
 
-        // Valida e envia a foto ao bucket privado.
+        // Valida e envia a foto ao bucket do Supabase Storage.
         if (foto && typeof foto !== 'string' && foto.size > 0) {
             const extensao = TIPOS_PERMITIDOS[foto.type];
 
@@ -111,6 +112,13 @@ export async function POST(request) {
             }
 
             fotoPath = caminhoFoto;
+
+            const { data: dadosPublicos } = supabaseAdmin
+                .storage
+                .from(BUCKET)
+                .getPublicUrl(caminhoFoto);
+
+            fotoUrl = dadosPublicos?.publicUrl || null;
         }
 
         // Define a validade do reporte para 4 horas após o cadastro.
@@ -126,14 +134,14 @@ export async function POST(request) {
                 lng: longitude,
                 tipo_incidente: categoria,
                 descricao: descricao || null,
-                foto_url: null,
+                foto_url: fotoUrl,
                 foto_path: fotoPath,
                 status_moderacao: 'pendente',
                 ativo: true,
                 validade_ate: validadeAte
             })
             .select(
-                'id, created_at, status_moderacao, ativo, validade_ate'
+                'id, created_at, status_moderacao, ativo, validade_ate, foto_url, foto_path'
             )
             .single();
 

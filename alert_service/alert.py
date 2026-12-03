@@ -735,6 +735,35 @@ def obter_zonas_ativas_supabase(
             )
         ]
 
+    except urllib.error.HTTPError as e:
+        err_msg = e.read().decode("utf-8", errors="replace")[:300]
+
+        if e.code == 404 or "PGRST205" in err_msg or "Could not find the table" in err_msg:
+            print(
+                "❌ Tabela 'public.zonas_risco' não existe ainda no Supabase!"
+            )
+            print(
+                "   A API REST do Supabase não permite CREATE TABLE automático."
+            )
+            print(
+                "   Execute uma única vez o arquivo 'alert_service/seed.sql' "
+                "no SQL Editor do painel do Supabase."
+            )
+            print(
+                "   Assim que a tabela existir, este script fará o SEED automático "
+                "de todas as regiões vulneráveis do CSV."
+            )
+        else:
+            print(
+                f"❌ Erro HTTP {e.code} ao consultar regiões vulneráveis no Supabase: {err_msg}"
+            )
+            print(
+                "⚠️ Esta rodada será interrompida para evitar "
+                "inconsistências de status."
+            )
+
+        return None
+
     except Exception as e:
         print(
             "❌ Erro ao consultar regiões vulneráveis "
@@ -1116,6 +1145,84 @@ def atualizar_status_regiao_supabase(
     return dados
 
 
+def sincronizar_seed_regioes_supabase(
+    supabase_url,
+    supabase_key,
+    mapeamento,
+    regioes_banco,
+    mock=False
+):
+    """
+    Garante que todas as regiões vulneráveis do CSV existam na tabela zonas_risco.
+    Para cada região ausente no banco, realiza o seed automático com status='normal'.
+    """
+    faltantes = []
+    for item in mapeamento:
+        ponto = item["ponto"]
+        if not encontrar_regioes_no_ponto(
+            ponto["latitude"],
+            ponto["longitude"],
+            regioes_banco
+        ):
+            faltantes.append(ponto)
+
+    if not faltantes:
+        return 0, 0
+
+    print(
+        f"🌱 [SEED] {len(faltantes)} região(ões) vulnerável(is) do CSV ainda não "
+        "consta(m) em public.zonas_risco. Iniciando cadastro automático (status='normal')..."
+    )
+
+    criadas = 0
+    falhas = 0
+
+    for ponto in faltantes:
+        try:
+            res = inserir_alerta_supabase(
+                supabase_url,
+                supabase_key,
+                ponto["latitude"],
+                ponto["longitude"],
+                status="normal",
+                mock=mock
+            )
+
+            if not res:
+                raise InsercaoNaoConfirmada(
+                    "Supabase não confirmou o seed da região."
+                )
+
+            novo_id = (
+                res[0].get("id")
+                if isinstance(res, list) and res and isinstance(res[0], dict)
+                else None
+            )
+
+            regioes_banco.append({
+                "id": novo_id,
+                "latitude": ponto["latitude"],
+                "longitude": ponto["longitude"],
+                "status": "normal",
+                "origem": "cemaden",
+            })
+            criadas += 1
+
+            prefixo = "[MOCK] " if mock else ""
+            print(
+                f"   🌱 {prefixo}Seed realizado: {ponto['bairro_regiao']} "
+                f"({ponto['latitude']}, {ponto['longitude']}) -> status='normal' (id={novo_id})"
+            )
+
+        except Exception as e:
+            falhas += 1
+            print(
+                f"   ❌ Erro no seed da região {ponto['bairro_regiao']}: {e}"
+            )
+
+    return criadas, falhas
+
+
 # ================= Ciclo de Verificação =================
 
 def _resultado_rodada(ok=False, **extra):
@@ -1279,11 +1386,20 @@ def executar_rodada(
             "inválidas não puderam ser comparados."
         )
 
+    # 2.1. Auto-seed: garante que todas as regiões do CSV existam em zonas_risco (status='normal')
+    seed_criadas, falhas_seed = sincronizar_seed_regioes_supabase(
+        supabase_url,
+        supabase_key,
+        mapeamento,
+        regioes_banco,
+        mock=mock_supabase
+    )
+
     alertas_disparados = 0
     alertas_simulados = 0
     regioes_normalizadas = 0
     normalizacoes_simuladas = 0
-    falhas_insercao = 0
+    falhas_insercao = falhas_seed
     falhas_atualizacao = 0
     pontos_avaliados = []
     pontos_sem_dados = []
@@ -1715,6 +1831,13 @@ def main():
     )
 
     parser.add_argument(
+        "--tolerancia",
+        type=float,
+        default=None,
+        help="Sobrescreve em memória a tolerância (mm) de todos os pontos para testes (ex.: --tolerancia 1.0)"
+    )
+
+    parser.add_argument(
         "--env-file",
         type=str,
         default=None,
@@ -1948,6 +2071,14 @@ def main():
     pontos_vuln = carregar_pontos_vulnerabilidade(
         caminho_vuln
     )
+
+    if args.tolerancia is not None:
+        print(
+            f"🧪 [TESTE] Sobrescrevendo tolerância de todos os pontos para {args.tolerancia} mm "
+            "(arquivo CSV preservado sem alterações)."
+        )
+        for p in pontos_vuln:
+            p["tolerancia_mm"] = args.tolerancia
 
     mapeamento = mapear_areas_influencia(
         pontos_vuln,

@@ -52,6 +52,20 @@ const VETORES_FUGA = [
 // Intervalo de verificação periódica (fallback caso o Realtime WebSocket não esteja ativo).
 const INTERVALO_POLLING_ALERTAS_MS = 20000;
 
+// Chave do sessionStorage usada para preservar a busca/rota digitada durante reloads ou Fast Refresh.
+const STORAGE_BUSCA_KEY = 'mabc_estado_busca_v1';
+
+function lerBuscaSalva() {
+    if (typeof window === 'undefined') return null;
+    try {
+        const bruto = window.sessionStorage.getItem(STORAGE_BUSCA_KEY);
+        if (!bruto) return null;
+        return JSON.parse(bruto);
+    } catch {
+        return null;
+    }
+}
+
 // Define o intervalo de espera antes de executar uma pesquisa.
 // Esse tempo evita várias requisições enquanto o usuário está digitando.
 const DEBOUNCE_MS = 350;
@@ -284,7 +298,10 @@ const ICONES = {
     list: 'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
 
     // Desenho utilizado para representar uma bússola.
-    compass: 'M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z'
+    compass: 'M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z',
+
+    // Desenho utilizado para representar uma lupa de pesquisa.
+    search: 'M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'
 };
 
 
@@ -1900,16 +1917,20 @@ export default function MapaABC() {
 
     // ───────────────────────── ESTADOS DA INTERFACE ─────────────────────────
 
-    // Controla o endereço de origem e suas respectivas coordenadas.
-    const [origem, setOrigem] = useState({
-        texto: '',
-        coord: null
+    // Controla o endereço de origem e suas respectivas coordenadas (restaurando da sessão se houver).
+    const [origem, setOrigem] = useState(() => {
+        const salvo = lerBuscaSalva()?.origem;
+        return salvo && typeof salvo.texto === 'string'
+            ? { texto: salvo.texto, coord: salvo.coord || null }
+            : { texto: '', coord: null };
     });
 
-    // Controla o endereço de destino e suas respectivas coordenadas.
-    const [destino, setDestino] = useState({
-        texto: '',
-        coord: null
+    // Controla o endereço de destino e suas respectivas coordenadas (restaurando da sessão se houver).
+    const [destino, setDestino] = useState(() => {
+        const salvo = lerBuscaSalva()?.destino;
+        return salvo && typeof salvo.texto === 'string'
+            ? { texto: salvo.texto, coord: salvo.coord || null }
+            : { texto: '', coord: null };
     });
 
     // Armazena as sugestões de endereços encontradas para origem e destino.
@@ -1925,7 +1946,10 @@ export default function MapaABC() {
     const [idxAtivo, setIdxAtivo] = useState(-1);
 
     // Controla a modalidade de transporte escolhida pelo usuário.
-    const [modo, setModo] = useState('driving');
+    const [modo, setModo] = useState(() => {
+        const salvo = lerBuscaSalva()?.modo;
+        return salvo && MODOS[salvo] ? salvo : 'driving';
+    });
 
     // Indica se todas as alternativas de rota apresentam situação de risco.
     const [emPerigo, setEmPerigo] = useState(false);
@@ -1935,6 +1959,9 @@ export default function MapaABC() {
 
     // Indica se o sistema está tentando obter a localização do usuário.
     const [localizando, setLocalizando] = useState(false);
+
+    // Indica se o botão "Pesquisar rota" está resolvendo endereços digitados.
+    const [buscandoRota, setBuscandoRota] = useState(false);
 
     // Controla a etapa atual da interface.
     // Os valores possíveis são: busca, itinerário e navegando.
@@ -1997,6 +2024,19 @@ export default function MapaABC() {
     useEffect(() => {
         modoRef.current = modo;
     }, [modo]);
+
+    // Persiste origem, destino e modo no sessionStorage para não perder a busca em reloads/Fast Refresh.
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        try {
+            window.sessionStorage.setItem(
+                STORAGE_BUSCA_KEY,
+                JSON.stringify({ origem, destino, modo })
+            );
+        } catch {
+            // Ignora silenciosamente se o navegador bloquear sessionStorage.
+        }
+    }, [origem, destino, modo]);
 
     // Atualiza a referência da etapa atual da aplicação.
     useEffect(() => {
@@ -2906,6 +2946,8 @@ export default function MapaABC() {
                         lng,
                         tipo_incidente,
                         descricao,
+                        foto_url,
+                        foto_path,
                         created_at,
                         validade_ate,
                         status_moderacao
@@ -3039,13 +3081,58 @@ export default function MapaABC() {
 
                 reportesValidos.forEach((reporte) => {
                     const conteudo = document.createElement('div');
+                    conteudo.style.maxWidth = '240px';
 
                     const titulo = document.createElement('strong');
                     titulo.textContent = `📍 ${reporte.tipo_incidente}`;
 
                     const descricao = document.createElement('p');
+                    descricao.style.margin = '6px 0';
                     descricao.textContent =
                         reporte.descricao || 'Sem descrição adicional.';
+
+                    conteudo.appendChild(titulo);
+                    conteudo.appendChild(descricao);
+
+                    // Resolve URL pública da imagem enviada (direta ou via bucket Reportes_app).
+                    let urlFoto = typeof reporte.foto_url === 'string'
+                        ? reporte.foto_url.trim()
+                        : '';
+
+                    if (!urlFoto && reporte.foto_path) {
+                        const { data: pubFoto } = supabase.storage
+                            .from('Reportes_app')
+                            .getPublicUrl(reporte.foto_path);
+                        urlFoto = pubFoto?.publicUrl || '';
+                    }
+
+                    if (/^https?:\/\//i.test(urlFoto)) {
+                        const linkFoto = document.createElement('a');
+                        linkFoto.href = urlFoto;
+                        linkFoto.target = '_blank';
+                        linkFoto.rel = 'noopener noreferrer';
+                        linkFoto.title = 'Abrir imagem em tamanho completo';
+                        linkFoto.style.display = 'block';
+                        linkFoto.style.margin = '6px 0';
+
+                        const img = document.createElement('img');
+                        img.src = urlFoto;
+                        img.alt = `Foto do relato: ${reporte.tipo_incidente}`;
+                        img.loading = 'lazy';
+                        img.style.width = '100%';
+                        img.style.maxWidth = '220px';
+                        img.style.maxHeight = '160px';
+                        img.style.objectFit = 'cover';
+                        img.style.borderRadius = '10px';
+                        img.style.display = 'block';
+                        img.style.border = '1px solid #cbd5e1';
+                        img.onerror = () => {
+                            linkFoto.remove();
+                        };
+
+                        linkFoto.appendChild(img);
+                        conteudo.appendChild(linkFoto);
+                    }
 
                     const notaDesvio = document.createElement('p');
                     notaDesvio.style.fontSize = '12px';
@@ -3058,8 +3145,6 @@ export default function MapaABC() {
                         reporte.created_at
                     ).toLocaleString('pt-BR');
 
-                    conteudo.appendChild(titulo);
-                    conteudo.appendChild(descricao);
                     conteudo.appendChild(notaDesvio);
                     conteudo.appendChild(dataRegistro);
 
@@ -3870,19 +3955,83 @@ export default function MapaABC() {
         }
     }
 
-    // Inicia o cálculo quando o usuário pressiona Enter com origem e destino definidos.
-    function tracarRota() {
-        if (!origem.coord || !destino.coord) {
+    // Resolve um endereço digitado caso o usuário clique em Pesquisar sem selecionar uma sugestão.
+    async function resolverCoordenadaCampo(campo, estadoCampo) {
+        if (estadoCampo.coord) {
+            return estadoCampo.coord;
+        }
+
+        const termo = estadoCampo.texto.trim();
+        if (termo.length < MIN_CHARS) {
+            return null;
+        }
+
+        // Aproveita a primeira sugestão já carregada no dropdown, se existir.
+        const primeiraSug = sugestoes[campo]?.[0];
+        if (primeiraSug) {
+            const coord = { lat: primeiraSug.lat, lng: primeiraSug.lng };
+            setters[campo]({ texto: primeiraSug.titulo || termo, coord });
+            return coord;
+        }
+
+        const params = new URLSearchParams({
+            q: termo,
+            limit: '1',
+            lat: String(CENTRO_ABC.lat),
+            lon: String(CENTRO_ABC.lng),
+            bbox: BBOX_ABC
+        });
+
+        const res = await fetch(`${PHOTON_URL}?${params}`);
+        if (!res.ok) return null;
+
+        const json = await res.json();
+        const f = json.features?.[0];
+        if (!f) return null;
+
+        const s = formatarSugestao(f);
+        const coord = { lat: s.lat, lng: s.lng };
+        setters[campo]({ texto: s.titulo || termo, coord });
+        return coord;
+    }
+
+    // Inicia o cálculo quando o usuário clica em Pesquisar ou pressiona Enter.
+    async function tracarRota() {
+        if (buscandoRota) return;
+
+        setCampoAberto(null);
+        setErroRota('');
+
+        let coordOrigem = origem.coord;
+        let coordDestino = destino.coord;
+
+        if (!coordOrigem || !coordDestino) {
+            try {
+                setBuscandoRota(true);
+                if (!coordOrigem) {
+                    coordOrigem = await resolverCoordenadaCampo('origem', origem);
+                }
+                if (!coordDestino) {
+                    coordDestino = await resolverCoordenadaCampo('destino', destino);
+                }
+            } catch (err) {
+                console.warn('Falha ao geocodificar endereço na pesquisa:', err);
+            } finally {
+                setBuscandoRota(false);
+            }
+        }
+
+        if (!coordOrigem || !coordDestino) {
             setErroRota(
-                'Defina origem e destino (use as sugestões ou "Meu local") e pressione Enter.'
+                'Defina origem e destino (use as sugestões ou "Meu local") e clique em Pesquisar.'
             );
             return;
         }
 
         // Converte as coordenadas salvas em objetos LatLng do Leaflet.
         calcular(
-            L.latLng(origem.coord.lat, origem.coord.lng),
-            L.latLng(destino.coord.lat, destino.coord.lng)
+            L.latLng(coordOrigem.lat, coordOrigem.lng),
+            L.latLng(coordDestino.lat, coordDestino.lng)
         );
     }
 
@@ -3956,6 +4105,14 @@ export default function MapaABC() {
 
         setOrigem({ texto: '', coord: null });
         setDestino({ texto: '', coord: null });
+
+        if (typeof window !== 'undefined') {
+            try {
+                window.sessionStorage.removeItem(STORAGE_BUSCA_KEY);
+            } catch {
+                // Ignora silenciosamente.
+            }
+        }
 
         setSugestoes({
             origem: [],
@@ -4596,7 +4753,7 @@ export default function MapaABC() {
                                 {renderCampo(
                                     'destino',
                                     destino,
-                                    'Destino — Enter para traçar'
+                                    'Destino'
                                 )}
                             </div>
 
@@ -4611,6 +4768,21 @@ export default function MapaABC() {
                                 <Icone nome="swap" size={20} />
                             </button>
                         </div>
+
+                        {/* Botão explícito para pesquisar e traçar a rota. */}
+                        <button
+                            type="button"
+                            className="mabc-btn-pesquisar"
+                            onClick={tracarRota}
+                            disabled={
+                                buscandoRota ||
+                                !origem.texto.trim() ||
+                                !destino.texto.trim()
+                            }
+                        >
+                            <Icone nome="search" size={18} />
+                            {buscandoRota ? 'Pesquisando…' : 'Pesquisar rota'}
+                        </button>
 
                         {/* Aviso relacionado ao meio de transporte selecionado. */}
                         {avisoModo && (
@@ -4983,6 +5155,8 @@ export default function MapaABC() {
                                     dados.categoria_nome || dados.categoria || 'Ocorrência'
                                 ),
                                 descricao: String(dados.descricao || ''),
+                                foto_url: resultado.relato?.foto_url || null,
+                                foto_path: resultado.relato?.foto_path || null,
                                 created_at:
                                     resultado.relato?.created_at || new Date().toISOString(),
                                 validade_ate: resultado.relato?.validade_ate || null,
@@ -5763,6 +5937,46 @@ const CSS = `
 }
 
 /* ───── Avisos e mensagens ───── */
+
+/* Botão principal de pesquisa abaixo dos campos de origem e destino. */
+.mabc-btn-pesquisar {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 14px;
+
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--mc-marinho), var(--mc-azul));
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(11, 37, 69, 0.24);
+    transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease;
+}
+
+.mabc-btn-pesquisar:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(11, 37, 69, 0.32);
+}
+
+.mabc-btn-pesquisar:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.mabc-btn-pesquisar:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    box-shadow: none;
+}
 
 /* Aviso informativo relacionado ao modo de transporte. */
 .mabc-aviso {
