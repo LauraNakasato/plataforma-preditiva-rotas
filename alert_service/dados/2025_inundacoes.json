@@ -1,0 +1,4841 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-517d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.49496136,
+          -23.70775928
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67773,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-01-31T03:00:00Z",
+        "HORA_OCORRENCIA": "23:47:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-517c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.48437677,
+          -23.7154557
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68162,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "14:40:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-517b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5174974,
+          -23.66590712
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67809,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "08:51:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-517a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5175051,
+          -23.66644012
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67808,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "07:54:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5179",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5176381,
+          -23.66613312
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67807,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:54:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5178",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5177064,
+          -23.66567822
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67806,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "13:22:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5177",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4761076,
+          -23.73022642
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68163,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-01T03:00:00Z",
+        "HORA_OCORRENCIA": "13:05:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5176",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4821525,
+          -23.67711632
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68107,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-14T03:00:00Z",
+        "HORA_OCORRENCIA": "14:36:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5175",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4911927,
+          -23.62551002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67811,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-14T03:00:00Z",
+        "HORA_OCORRENCIA": "14:41:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5174",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5327775,
+          -23.61502032
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68108,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-14T03:00:00Z",
+        "HORA_OCORRENCIA": "14:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5173",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4911927,
+          -23.62551002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68097,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-20T03:00:00Z",
+        "HORA_OCORRENCIA": "15:16:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5172",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5216587,
+          -23.68248052
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 67810,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-02-20T03:00:00Z",
+        "HORA_OCORRENCIA": "11:37:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5171",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5066643,
+          -23.67716082
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68508,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "19:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5170",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5016888,
+          -23.71076522
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68407,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:18:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5348087,
+          -23.66300462
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68404,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5330652,
+          -23.64057792
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68402,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:54:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4969961,
+          -23.66816542
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68401,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:53:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5330607,
+          -23.64052092
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68399,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:52:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5110848,
+          -23.66573122
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68397,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:47:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-516a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5517086,
+          -23.67303072
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68366,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:35:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5169",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5104021,
+          -23.66994412
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68365,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5168",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5135538,
+          -23.70227302
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68364,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:30:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5167",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5422121,
+          -23.64505062
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68363,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:29:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5166",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5107686,
+          -23.66602682
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68361,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:26:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5165",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5208082,
+          -23.65185632
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68360,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5164",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5175782,
+          -23.67170602
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68356,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:12:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5163",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5638753,
+          -23.65101352
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68390,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:28:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5162",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.51691633,
+          -23.66642251
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68384,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5161",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5531104,
+          -23.67269142
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68382,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5160",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5106692,
+          -23.66594852
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68346,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "19:48:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5057334,
+          -23.69870812
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68344,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "19:40:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5497708,
+          -23.67312342
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68343,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "19:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5319752,
+          -23.64281102
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68342,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "19:05:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.52831571,
+          -23.65509557
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68341,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "18:57:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5123041,
+          -23.66543302
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68427,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "18:19:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-515a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108586,
+          -23.66810342
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68425,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:55:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5159",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5148401,
+          -23.70043102
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68338,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "18:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5158",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5345911,
+          -23.63290112
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68336,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "18:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5157",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5585199,
+          -23.65790122
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68335,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "18:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5156",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5106813,
+          -23.66574862
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68415,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5155",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.501611,
+          -23.71031392
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68413,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:27:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5154",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5072696,
+          -23.67795252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68412,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:26:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5153",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5348939,
+          -23.66300822
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68410,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "17:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5152",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5216587,
+          -23.68248052
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68380,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "16:06:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5151",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5069264,
+          -23.68770562
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68375,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "15:55:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5150",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5113011,
+          -23.66670712
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68510,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-03-31T03:00:00Z",
+        "HORA_OCORRENCIA": "20:33:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5075006,
+          -23.68582462
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68437,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5073906,
+          -23.68645032
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68436,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:03:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5525703,
+          -23.67209952
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68435,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:02:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.507228,
+          -23.68647752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68434,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:01:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.55183719,
+          -23.67365675
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68430,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "09:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-514a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5072857,
+          -23.68675522
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68429,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "09:03:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5149",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4950572,
+          -23.68135152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68428,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "09:02:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5148",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108304,
+          -23.66573142
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68498,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "17:13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5147",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5123855,
+          -23.66577862
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68494,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "16:29:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5146",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5320002,
+          -23.64270922
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68491,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "16:13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5145",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108548,
+          -23.66581712
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68488,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "15:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5144",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5326705,
+          -23.63957112
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68487,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "15:55:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5143",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5079515,
+          -23.67460752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68484,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "15:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5142",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.511041,
+          -23.66562702
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68482,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "15:17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5141",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5355763,
+          -23.63274072
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68481,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "14:57:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5140",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5113547,
+          -23.66591052
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68480,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "14:53:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108278,
+          -23.66649622
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68479,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "14:43:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5327736,
+          -23.63974192
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68478,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "14:21:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5357694,
+          -23.63249162
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68558,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "23:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5349175,
+          -23.63492972
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68557,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "23:53:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5107624,
+          -23.66543692
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68556,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "23:44:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-513a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5115028,
+          -23.66616752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68555,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "23:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5139",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5115051,
+          -23.66626042
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68554,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "23:29:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5138",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5113268,
+          -23.66611622
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68553,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5137",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5115062,
+          -23.66658802
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68552,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5136",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5115463,
+          -23.66674742
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68551,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:33:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5135",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5114802,
+          -23.66651492
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68550,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:30:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5134",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5112398,
+          -23.66669002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68549,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:28:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5133",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5113029,
+          -23.66651622
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68548,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5132",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4950572,
+          -23.68135152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68534,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "09:01:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5131",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4950572,
+          -23.68135152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68533,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "08:59:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5130",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4950572,
+          -23.68135152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68532,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "08:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4926882,
+          -23.67138362
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68530,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "08:50:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5089528,
+          -23.65349422
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68524,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "08:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5017244,
+          -23.71019362
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68521,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "07:19:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5034358,
+          -23.66406132
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68518,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "00:08:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.511133,
+          -23.66588722
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68947,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-512a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108586,
+          -23.66810342
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68946,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "19:46:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5129",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5123041,
+          -23.66543302
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68507,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5128",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5123075,
+          -23.66573632
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68506,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5127",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5123484,
+          -23.66547272
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68505,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "19:59:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5126",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5129058,
+          -23.66549412
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68504,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "19:51:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5125",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108586,
+          -23.66810342
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68503,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "19:46:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5124",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5127836,
+          -23.66581402
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68502,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "19:42:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5123",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4970887,
+          -23.66785032
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68500,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "18:35:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5122",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5203466,
+          -23.66531442
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68499,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "18:02:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5121",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5320766,
+          -23.64287302
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68439,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:33:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5120",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5071538,
+          -23.67614252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68440,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4950572,
+          -23.68135152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68441,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:45:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108485,
+          -23.66779252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68442,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5110934,
+          -23.66806532
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68443,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5109244,
+          -23.66623242
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68444,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.511133,
+          -23.66588722
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68445,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-511a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5110629,
+          -23.66577742
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68446,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5119",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108311,
+          -23.66557892
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68447,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:42:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5118",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5109129,
+          -23.66511512
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68448,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:54:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5117",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.511417,
+          -23.66718512
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68449,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "20:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5116",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5104959,
+          -23.66621792
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68450,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:02:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5115",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5105056,
+          -23.66642606
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68451,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5114",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5105905,
+          -23.66622672
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68452,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5113",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5105899,
+          -23.66648802
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68453,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5112",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108869,
+          -23.66655152
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68454,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "21:22:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5111",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5317302,
+          -23.64283182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68455,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "10:47:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5110",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5107602,
+          -23.66578962
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68457,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5056012,
+          -23.68122422
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68459,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:14:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5106813,
+          -23.66574862
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68460,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:14:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4945239,
+          -23.68983292
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68461,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:22:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5301141,
+          -23.64533092
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68462,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:27:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5269584,
+          -23.64737622
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68463,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:29:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-510a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5178982,
+          -23.66727572
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68465,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "11:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5109",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5107218,
+          -23.66626242
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68467,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "12:09:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5175051,
+          -23.66644012
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68470,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "12:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5107",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5072696,
+          -23.67795252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68471,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-01T03:00:00Z",
+        "HORA_OCORRENCIA": "12:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5106",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5358514,
+          -23.63246112
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68559,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5105",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5079515,
+          -23.67460752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68847,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "16:42:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5104",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5359583,
+          -23.65688002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68617,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "20:46:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5103",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5072667,
+          -23.68631552
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68616,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "19:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5102",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5000535,
+          -23.66611272
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68614,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "17:17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5101",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.499885,
+          -23.66614792
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68613,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "16:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5100",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5079515,
+          -23.67460752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68612,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "16:42:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ff",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5357048,
+          -23.63239132
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68609,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "15:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50fe",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5174656,
+          -23.66797682
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68608,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "14:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50fd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5175712,
+          -23.66742182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68607,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "14:27:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50fc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5176652,
+          -23.66717002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68605,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "13:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50fb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.51726117,
+          -23.6681101
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68600,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "11:49:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50fa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5202951,
+          -23.66544942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68595,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "10:30:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.511133,
+          -23.66588722
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68594,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "10:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5089528,
+          -23.65349422
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68592,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "09:44:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5174219,
+          -23.66808802
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68590,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "08:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5073703,
+          -23.67653182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68589,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "08:49:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4981389,
+          -23.66745252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68585,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "07:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5334293,
+          -23.63784182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68584,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5330823,
+          -23.63894202
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68583,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5330857,
+          -23.63902332
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68582,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5332823,
+          -23.63866042
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68581,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:27:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50f0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5332717,
+          -23.63830202
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68580,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ef",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5332711,
+          -23.63866572
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68579,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:18:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ee",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5331443,
+          -23.63834412
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68578,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:14:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ed",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5353276,
+          -23.63238512
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68577,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ec",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5356797,
+          -23.63265592
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68576,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:06:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50eb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.535989,
+          -23.63252482
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68575,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ea",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5335388,
+          -23.63738642
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68574,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "01:01:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5332909,
+          -23.63717942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68573,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:56:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5333473,
+          -23.63708752
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68572,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:52:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5347408,
+          -23.63253322
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68571,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:49:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5355186,
+          -23.63260932
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68570,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:42:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5339261,
+          -23.63281972
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68569,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5340621,
+          -23.63278082
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68568,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:30:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5341609,
+          -23.63315562
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68567,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:27:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5342291,
+          -23.63317412
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68566,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:24:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5344498,
+          -23.63314362
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68565,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:21:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50e0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5344498,
+          -23.63314362
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68564,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50df",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5344451,
+          -23.63294192
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68563,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:14:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50de",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5353346,
+          -23.63305172
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68562,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50dd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5355474,
+          -23.63303532
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68561,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:08:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50dc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5347194,
+          -23.63229792
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68560,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-02T03:00:00Z",
+        "HORA_OCORRENCIA": "00:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50db",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5173456,
+          -23.66619392
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68731,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "20:46:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50da",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5114282,
+          -23.66650042
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68716,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "18:43:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5111323,
+          -23.66690172
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68713,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "18:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5107366,
+          -23.66656092
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68711,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "18:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5114286,
+          -23.66649942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68901,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "12:07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5038173,
+          -23.67735182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68627,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "11:13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5070039,
+          -23.68476722
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68623,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "10:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5174776,
+          -23.66591032
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68622,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "10:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.51691633,
+          -23.66642251
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68621,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "10:04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.510753,
+          -23.66841482
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68841,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "18:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.510753,
+          -23.66841482
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68547,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "18:11:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50d0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.510753,
+          -23.66841482
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68544,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "16:12:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50cf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5114282,
+          -23.66650042
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68537,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "12:07:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ce",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5284726,
+          -23.65699062
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68536,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-03T03:00:00Z",
+        "HORA_OCORRENCIA": "12:02:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50cd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5335354,
+          -23.63213262
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68657,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-04T03:00:00Z",
+        "HORA_OCORRENCIA": "12:46:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50cc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5328476,
+          -23.63944432
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68669,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-04T03:00:00Z",
+        "HORA_OCORRENCIA": "16:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50cb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5109178,
+          -23.66529032
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68662,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-04T03:00:00Z",
+        "HORA_OCORRENCIA": "15:03:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ca",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5335354,
+          -23.63213262
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68884,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-05T03:00:00Z",
+        "HORA_OCORRENCIA": "00:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5067922,
+          -23.67768202
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68693,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-05T03:00:00Z",
+        "HORA_OCORRENCIA": "08:10:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5335354,
+          -23.63213262
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68689,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-05T03:00:00Z",
+        "HORA_OCORRENCIA": "00:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5329805,
+          -23.63946072
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68687,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-05T03:00:00Z",
+        "HORA_OCORRENCIA": "00:08:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.533461,
+          -23.63970232
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68752,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "22:31:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5348117,
+          -23.63259872
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68709,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "18:32:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5067754,
+          -23.68465952
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68707,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "17:36:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5350791,
+          -23.63255632
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68653,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "19:32:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.534577,
+          -23.63231922
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68652,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "19:28:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5345274,
+          -23.63231162
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68650,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "19:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50c0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5346802,
+          -23.63259662
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68648,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "19:14:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50bf",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5337972,
+          -23.63246162
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68646,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "19:01:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50be",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5339437,
+          -23.63228352
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68644,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "18:52:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50bd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5319752,
+          -23.64281102
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68758,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "23:08:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50bc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5342875,
+          -23.63285592
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68756,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "22:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50bb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5350488,
+          -23.63319882
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68754,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-06T03:00:00Z",
+        "HORA_OCORRENCIA": "22:45:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ba",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.51691633,
+          -23.66642251
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68765,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-07T03:00:00Z",
+        "HORA_OCORRENCIA": "14:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5297226,
+          -23.64374602
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68770,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-08T03:00:00Z",
+        "HORA_OCORRENCIA": "08:17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5357744,
+          -23.63325932
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68772,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-08T03:00:00Z",
+        "HORA_OCORRENCIA": "14:28:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5346336,
+          -23.63232772
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68771,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-08T03:00:00Z",
+        "HORA_OCORRENCIA": "08:55:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5334293,
+          -23.63784182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68780,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-09T03:00:00Z",
+        "HORA_OCORRENCIA": "12:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5334293,
+          -23.63784182
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68878,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-09T03:00:00Z",
+        "HORA_OCORRENCIA": "12:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5422888,
+          -23.62461842
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68800,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-10T03:00:00Z",
+        "HORA_OCORRENCIA": "14:41:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5089528,
+          -23.65349422
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68816,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-11T03:00:00Z",
+        "HORA_OCORRENCIA": "15:15:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5034603,
+          -23.67672822
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68821,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-11T03:00:00Z",
+        "HORA_OCORRENCIA": "17:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108697,
+          -23.66787242
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68741,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-14T03:00:00Z",
+        "HORA_OCORRENCIA": "23:06:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50b0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.516038,
+          -23.70766882
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68911,
+        "DSC_SERVICO_EXECUTADO": "809.3 DDC - Enchente / Inundação / Alagamento - Núcleo",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-15T03:00:00Z",
+        "HORA_OCORRENCIA": "11:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50af",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.508074,
+          -23.67477642
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68913,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-15T03:00:00Z",
+        "HORA_OCORRENCIA": "12:36:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ae",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5113547,
+          -23.66591052
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68839,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-04-20T03:00:00Z",
+        "HORA_OCORRENCIA": "12:06:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5287063,
+          -23.65696092
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68970,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-05T03:00:00Z",
+        "HORA_OCORRENCIA": "13:58:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ac",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5286608,
+          -23.65659122
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68973,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-05T03:00:00Z",
+        "HORA_OCORRENCIA": "10:33:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50ab",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5286029,
+          -23.65669362
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68971,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-05T03:00:00Z",
+        "HORA_OCORRENCIA": "10:35:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50aa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5076098,
+          -23.67610542
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69539,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-12T03:00:00Z",
+        "HORA_OCORRENCIA": "13:25:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5195801,
+          -23.66490482
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68966,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-13T03:00:00Z",
+        "HORA_OCORRENCIA": "12:52:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5075837,
+          -23.68640522
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69633,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-14T03:00:00Z",
+        "HORA_OCORRENCIA": "17:49:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5352934,
+          -23.63301102
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69089,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-20T03:00:00Z",
+        "HORA_OCORRENCIA": "14:16:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5340281,
+          -23.63248952
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69082,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-21T03:00:00Z",
+        "HORA_OCORRENCIA": "16:24:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5353351,
+          -23.63269582
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69088,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-21T03:00:00Z",
+        "HORA_OCORRENCIA": "10:43:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5355763,
+          -23.63244322
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69087,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-21T03:00:00Z",
+        "HORA_OCORRENCIA": "10:47:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5356139,
+          -23.63245632
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69086,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-21T03:00:00Z",
+        "HORA_OCORRENCIA": "10:45:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5528519,
+          -23.67206492
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68995,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-22T03:00:00Z",
+        "HORA_OCORRENCIA": "09:32:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5340004,
+          -23.63860852
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69083,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-22T03:00:00Z",
+        "HORA_OCORRENCIA": "14:38:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-50a0",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5101374,
+          -23.65240252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69052,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-22T03:00:00Z",
+        "HORA_OCORRENCIA": "13:37:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5526308,
+          -23.67223812
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68997,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-22T03:00:00Z",
+        "HORA_OCORRENCIA": "09:33:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5101374,
+          -23.65240252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69051,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-05-27T03:00:00Z",
+        "HORA_OCORRENCIA": "15:32:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5108548,
+          -23.66581712
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69046,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-06-06T03:00:00Z",
+        "HORA_OCORRENCIA": "14:50:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5087202,
+          -23.68302022
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69534,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-06-09T03:00:00Z",
+        "HORA_OCORRENCIA": "14:43:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5101374,
+          -23.65240252
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69054,
+        "DSC_SERVICO_EXECUTADO": "809.4 DDC - Enchente / Inundação / Alagamento - Industria / Comércio",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-06-11T03:00:00Z",
+        "HORA_OCORRENCIA": "13:39:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-509a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5526425,
+          -23.67228012
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 68996,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-06-17T03:00:00Z",
+        "HORA_OCORRENCIA": "08:29:00.000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5099",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5229769,
+          -23.62682292
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69168,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-09-22T03:00:00Z",
+        "HORA_OCORRENCIA": "15:15:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5098",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.5034358,
+          -23.66406132
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69320,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-09-26T03:00:00Z",
+        "HORA_OCORRENCIA": "10:38:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5097",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.52774,
+          -23.65982002
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70329,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-11-10T03:00:00Z",
+        "HORA_OCORRENCIA": "10:09:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5096",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4628895,
+          -23.75587832
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 69915,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-16T03:00:00Z",
+        "HORA_OCORRENCIA": "18:37:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5095",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.46887525,
+          -23.76476075
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70228,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-17T03:00:00Z",
+        "HORA_OCORRENCIA": "17:00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5094",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70073,
+        "DSC_SERVICO_EXECUTADO": "809.1 DDC - Enchente / Inundação / Alagamento - Via",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-17T03:00:00Z",
+        "HORA_OCORRENCIA": "08:23:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5093",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70074,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:03:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5092",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70157,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:30:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5091",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70155,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5090",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70153,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:21:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70125,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:16:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70123,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:12:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508d",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70121,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "14:05:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70119,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "13:47:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70117,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "13:28:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-508a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70115,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "13:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5089",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70113,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:39:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5088",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70082,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:34:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5087",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70080,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:25:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5086",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70078,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:20:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5085",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70076,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-18T03:00:00Z",
+        "HORA_OCORRENCIA": "10:13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5084",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70191,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-19T03:00:00Z",
+        "HORA_OCORRENCIA": "09:58:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5083",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70159,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-19T03:00:00Z",
+        "HORA_OCORRENCIA": "09:22:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5082",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70161,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-19T03:00:00Z",
+        "HORA_OCORRENCIA": "09:29:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5081",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70163,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-19T03:00:00Z",
+        "HORA_OCORRENCIA": "09:38:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "L_AE7FC81A.fid--1a4835b9_1a23a0b7c80_-5080",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -46.4160491,
+          -23.78106942
+        ]
+      },
+      "geometry_name": "GEOMETRY",
+      "properties": {
+        "ID": 70165,
+        "DSC_SERVICO_EXECUTADO": "809.2 DDC - Enchente / Inundação / Alagamento - Residência",
+        "ANO_OCORRENCIA": "2025",
+        "DATA_OCORRENCIA": "2025-12-19T03:00:00Z",
+        "HORA_OCORRENCIA": "09:45:00"
+      }
+    }
+  ],
+  "totalFeatures": 254,
+  "numberMatched": 254,
+  "numberReturned": 254,
+  "timeStamp": "2026-12-03T03:56:43.104Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  }
+}
