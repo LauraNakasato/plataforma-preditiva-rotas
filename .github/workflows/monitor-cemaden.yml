@@ -1,0 +1,67 @@
+name: Monitoramento CEMADEN -> Supabase
+
+on:
+  schedule:
+    # Executa automaticamente a cada 15 minutos (UTC)
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      tolerancia:
+        description: 'Opcional: sobrescrever tolerância (mm) para teste (ex.: 1.0). Deixe vazio para usar o CSV.'
+        required: false
+        default: ''
+      mock_supabase:
+        description: 'Simular escrita no Supabase (sem gravar no banco)'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: monitor-cemaden
+  cancel-in-progress: false
+
+jobs:
+  monitorar-chuvas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validar Secrets obrigatórios
+        env:
+          CEMADEN_EMAIL: ${{ secrets.CEMADEN_EMAIL }}
+          CEMADEN_PASSWORD: ${{ secrets.CEMADEN_PASSWORD }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$CEMADEN_EMAIL" ] || [ -z "$CEMADEN_PASSWORD" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "❌ Faltam Repository Secrets em Settings > Secrets and variables > Actions."
+            echo "Cadastre: CEMADEN_EMAIL, CEMADEN_PASSWORD, SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY."
+            exit 1
+          fi
+
+      - name: Executar verificação CEMADEN e atualizar zonas_risco
+        env:
+          CEMADEN_EMAIL: ${{ secrets.CEMADEN_EMAIL }}
+          CEMADEN_PASSWORD: ${{ secrets.CEMADEN_PASSWORD }}
+          CEMADEN_SGAA_URL: https://sgaa.cemaden.gov.br/SGAA/rest/controle-token/tokens
+          CEMADEN_URL: https://sws.cemaden.gov.br/PED/rest
+          COD_IBGE_MUNICIPIO: '3547809'
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MOCK_SUPABASE: ${{ inputs.mock_supabase == true && 'true' || 'false' }}
+          RAIO_INFLUENCIA_KM: '3.0'
+          TOLERANCIA_INPUT: ${{ inputs.tolerancia }}
+        run: |
+          ARGS="--once --sem-pdf"
+          if [ -n "$TOLERANCIA_INPUT" ]; then
+            ARGS="$ARGS --tolerancia $TOLERANCIA_INPUT"
+          fi
+          python alert_service/main.py $ARGS
