@@ -22,6 +22,7 @@ import json
 import argparse
 import urllib.request
 import urllib.error
+import urllib.parse
 from datetime import datetime
 
 # Garante que o diretório atual do script esteja no sys.path
@@ -667,25 +668,28 @@ class InsercaoNaoConfirmada(RuntimeError):
     """O Supabase não confirmou a gravação do alerta."""
 
 
+class AtualizacaoStatusNaoConfirmada(RuntimeError):
+    """O Supabase não confirmou a atualização de status da região vulnerável."""
+
+
 def obter_zonas_ativas_supabase(
     supabase_url,
     supabase_key
 ):
     """
-    Recupera SOMENTE os alertas automáticos do CEMADEN.
-
-    Os pontos cadastrados manualmente não entram nessa consulta
-    e permanecem preservados no banco de dados. Operação somente leitura.
+    Recupera todas as regiões vulneráveis cadastradas na tabela zonas_risco
+    (exceto marcadores sintéticos de teste_integracao), independentemente do
+    status atual ('normal' ou 'alerta'), permitindo alternar o status conforme
+    as leituras do CEMADEN.
 
     Retorna:
-        Lista de zonas automáticas, se a consulta funcionar.
+        Lista de regiões cadastradas, se a consulta funcionar.
         None, se ocorrer erro na consulta (a rodada deve ser interrompida).
     """
 
     if not supabase_key:
         print(
-            "❌ Chave do Supabase não configurada "
-            "(SUPABASE_SERVICE_ROLE_KEY)."
+            "❌ Chave do Supabase não configurada."
         )
         return None
 
@@ -693,7 +697,6 @@ def obter_zonas_ativas_supabase(
         f"{supabase_url.rstrip('/')}"
         f"/rest/v1/zonas_risco"
         f"?select=id,latitude,longitude,status,origem"
-        f"&origem=eq.cemaden"
     )
 
     headers = {
@@ -724,17 +727,23 @@ def obter_zonas_ativas_supabase(
                 f"({type(dados).__name__})"
             )
 
-        return dados
+        return [
+            z for z in dados
+            if not (
+                isinstance(z, dict)
+                and str(z.get("origem") or "").strip().lower() == "teste_integracao"
+            )
+        ]
 
     except Exception as e:
         print(
-            "❌ Erro ao consultar zonas automáticas "
-            f"do CEMADEN no Supabase: {e}"
+            "❌ Erro ao consultar regiões vulneráveis "
+            f"no Supabase: {e}"
         )
 
         print(
             "⚠️ Esta rodada será interrompida para evitar "
-            "inserções duplicadas."
+            "inconsistências de status."
         )
 
         return None
@@ -932,6 +941,181 @@ def inserir_alerta_supabase(
     return dados
 
 
+def indexar_regioes_cadastradas(zonas):
+    """
+    Converte os registros da tabela zonas_risco em uma lista estruturada com
+    id, coordenadas e status normalizado ('alerta', 'normal', etc.).
+    """
+    registros = []
+    invalidas = 0
+
+    for z in zonas:
+        if not isinstance(z, dict):
+            invalidas += 1
+            continue
+
+        lat = _para_float(z.get("latitude"), permitir_negativo=True)
+        lon = _para_float(z.get("longitude"), permitir_negativo=True)
+        if lat is None or lon is None:
+            invalidas += 1
+            continue
+
+        status_norm = str(z.get("status") or "normal").strip().lower()
+
+        registros.append({
+            "id": z.get("id"),
+            "latitude": lat,
+            "longitude": lon,
+            "status": status_norm,
+            "origem": str(z.get("origem") or "").strip().lower(),
+        })
+
+    return registros, invalidas
+
+
+def encontrar_regioes_no_ponto(
+    latitude,
+    longitude,
+    registros_banco,
+    tolerancia_km=TOLERANCIA_DUPLICIDADE_KM
+):
+    """
+    Retorna as regiões vulneráveis cadastradas no banco dentro de `tolerancia_km` do ponto.
+    """
+    return [
+        r for r in registros_banco
+        if haversine_km(latitude, longitude, r["latitude"], r["longitude"]) <= tolerancia_km
+    ]
+
+
+def atualizar_status_regiao_supabase(
+    supabase_url,
+    supabase_key,
+    zona_id,
+    novo_status,
+    latitude=None,
+    longitude=None,
+    mock=False
+):
+    """
+    Atualiza (PATCH) o status de uma região vulnerável existente na tabela zonas_risco
+    para 'alerta' (quando chove acima da tolerância) ou 'normal' (quando normaliza),
+    preservando o cadastro permanente da região no banco.
+    """
+    if mock:
+        icone = "🚨" if novo_status == "alerta" else "🌤️"
+        print(
+            f"   [MOCK SUPABASE] {icone} Simulação de UPDATE (PATCH) "
+            "na tabela public.zonas_risco:"
+        )
+        print(
+            f"                   -> id={zona_id}, latitude={latitude}, "
+            f"longitude={longitude}, status='{novo_status}'"
+        )
+        return [{
+            "id": zona_id,
+            "latitude": latitude,
+            "longitude": longitude,
+            "status": novo_status,
+            "simulado": True
+        }]
+
+    if not supabase_key:
+        raise AtualizacaoStatusNaoConfirmada(
+            "Chave do Supabase ausente; atualização de status não realizada."
+        )
+
+    if zona_id is None:
+        raise AtualizacaoStatusNaoConfirmada(
+            "ID da região ausente; atualização de status não realizada."
+        )
+
+    id_seguro = urllib.parse.quote(str(zona_id), safe="")
+    url = (
+        f"{supabase_url.rstrip('/')}"
+        f"/rest/v1/zonas_risco"
+        f"?id=eq.{id_seguro}"
+    )
+
+    payload = json.dumps({
+        "status": novo_status,
+        "origem": "cemaden"
+    }).encode("utf-8")
+
+    headers = {
+        "apikey": supabase_key,
+        "Authorization": f"Bearer {supabase_key}",
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Prefer": "return=representation"
+    }
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers=headers,
+        method="PATCH"
+    )
+
+    try:
+        with urllib.request.urlopen(
+            req,
+            timeout=15
+        ) as resp:
+            http_status = getattr(resp, "status", None)
+            corpo = resp.read().decode("utf-8")
+
+    except urllib.error.HTTPError as e:
+        err_msg = e.read().decode(
+            "utf-8",
+            errors="replace"
+        )[:300]
+
+        if e.code in (401, 403):
+            print(
+                f"❌ Erro {e.code} no Supabase: "
+                "permissão negada para UPDATE (PATCH) na tabela zonas_risco."
+            )
+            print(
+                "   Verifique se SUPABASE_SERVICE_ROLE_KEY "
+                "está configurada corretamente no .env."
+            )
+        else:
+            print(
+                f"❌ Erro HTTP {e.code} ao atualizar status "
+                f"no Supabase: {err_msg}"
+            )
+        raise
+
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(
+            "❌ Falha de comunicação com o Supabase "
+            f"ao atualizar status da região: {e}"
+        )
+        raise
+
+    if http_status not in (200, 204):
+        raise AtualizacaoStatusNaoConfirmada(
+            f"Supabase respondeu HTTP {http_status} ao atualizar status para '{novo_status}'."
+        )
+
+    if http_status == 204:
+        return [{"id": zona_id, "status": novo_status}]
+
+    try:
+        dados = json.loads(corpo) if corpo else None
+    except json.JSONDecodeError:
+        dados = None
+
+    if not isinstance(dados, list) or not dados:
+        raise AtualizacaoStatusNaoConfirmada(
+            f"Supabase não confirmou a atualização da região (id={zona_id} -> status='{novo_status}'). "
+            "Verifique se SUPABASE_SERVICE_ROLE_KEY está preenchida (chaves públicas anon não têm permissão de UPDATE)."
+        )
+
+    return dados
+
+
 # ================= Ciclo de Verificação =================
 
 def _resultado_rodada(ok=False, **extra):
@@ -939,7 +1123,10 @@ def _resultado_rodada(ok=False, **extra):
         "ok": ok,
         "alertas_disparados": 0,
         "alertas_simulados": 0,
+        "regioes_normalizadas": 0,
+        "normalizacoes_simuladas": 0,
         "falhas_insercao": 0,
+        "falhas_atualizacao": 0,
         "pontos_sem_dados": 0,
     }
     resultado.update(extra)
@@ -1060,12 +1247,11 @@ def executar_rodada(
             )
             return _resultado_rodada()
 
-    # 2. Consultar somente zonas automáticas do CEMADEN.
-    # Se o Supabase falhar, não continuar para evitar duplicidades.
+    # 2. Consultar todas as regiões vulneráveis cadastradas em zonas_risco.
 
     if mock_supabase and not supabase_key:
         print(
-            "ℹ️ MOCK sem chave do Supabase: verificação de duplicidade "
+            "ℹ️ MOCK sem chave do Supabase: consulta de regiões "
             "ignorada (nenhuma escrita real será feita)."
         )
         zonas_existentes = []
@@ -1079,29 +1265,26 @@ def executar_rodada(
         if zonas_existentes is None:
             print(
                 "🛑 Rodada cancelada: não foi possível "
-                "verificar os alertas existentes."
+                "consultar as regiões vulneráveis no banco."
             )
             return _resultado_rodada()
 
-    coordenadas_ativas, ign_status, invalidas = montar_zonas_ativas(
+    regioes_banco, invalidas = indexar_regioes_cadastradas(
         zonas_existentes
     )
 
-    if ign_status:
-        print(
-            f"ℹ️ {ign_status} alerta(s) 'cemaden' com status ignorado "
-            "não bloqueiam novos alertas."
-        )
-
     if invalidas:
         print(
-            f"⚠️ {invalidas} registro(s) 'cemaden' com coordenadas "
+            f"⚠️ {invalidas} registro(s) em zonas_risco com coordenadas "
             "inválidas não puderam ser comparados."
         )
 
     alertas_disparados = 0
     alertas_simulados = 0
+    regioes_normalizadas = 0
+    normalizacoes_simuladas = 0
     falhas_insercao = 0
+    falhas_atualizacao = 0
     pontos_avaliados = []
     pontos_sem_dados = []
 
@@ -1207,28 +1390,90 @@ def executar_rodada(
 
         status_supabase_desc = "Normal ✅"
 
+        regioes_no_ponto = encontrar_regioes_no_ponto(
+            ponto["latitude"],
+            ponto["longitude"],
+            regioes_banco
+        )
+
         if limiar_excedido:
 
-            if ponto_ja_alertado(
-                ponto["latitude"],
-                ponto["longitude"],
-                coordenadas_ativas
-            ):
-                print(
-                    "   ℹ️ Ponto já cadastrado como "
-                    "alerta automático do CEMADEN. "
-                    "Inserção ignorada."
-                )
+            if regioes_no_ponto:
+                pendentes_alerta = [
+                    r for r in regioes_no_ponto
+                    if r["status"] != "alerta"
+                ]
 
-                status_supabase_desc = (
-                    "Ativo no Supabase ℹ️"
-                )
+                if not pendentes_alerta:
+                    print(
+                        "   ℹ️ Região já está com status='alerta' "
+                        "no Supabase. Nenhuma alteração necessária."
+                    )
+                    status_supabase_desc = "Em alerta 🚨"
+
+                else:
+                    print(
+                        f"   🚨 LIMIAR EXCEDIDO "
+                        f"({chuva_relevante}mm >= {tol}mm)! "
+                        "Mudando status da região para 'alerta'..."
+                    )
+
+                    atualizou_todas = True
+
+                    for reg in pendentes_alerta:
+                        try:
+                            res_upd = atualizar_status_regiao_supabase(
+                                supabase_url,
+                                supabase_key,
+                                reg.get("id"),
+                                "alerta",
+                                latitude=reg["latitude"],
+                                longitude=reg["longitude"],
+                                mock=mock_supabase
+                            )
+
+                            if not res_upd:
+                                raise AtualizacaoStatusNaoConfirmada(
+                                    "Supabase não confirmou a ativação do alerta."
+                                )
+
+                        except Exception as e:
+                            falhas_atualizacao += 1
+                            atualizou_todas = False
+
+                            print(
+                                f"   ❌ Erro ao ativar alerta "
+                                f"(id={reg.get('id')}) no Supabase: {e}"
+                            )
+
+                        else:
+                            reg["status"] = "alerta"
+
+                            if mock_supabase:
+                                alertas_simulados += 1
+                                print(
+                                    "   ✅ [MOCK] Região colocada em 'alerta' "
+                                    f"para {ponto['endereco']} (id={reg.get('id')})!"
+                                )
+                            else:
+                                alertas_disparados += 1
+                                print(
+                                    "   ✅ Região colocada em 'alerta' no Supabase "
+                                    f"para {ponto['endereco']} (id={reg.get('id')})!"
+                                )
+
+                    if not atualizou_todas:
+                        status_supabase_desc = "Erro ao ativar ❌"
+                    elif mock_supabase:
+                        status_supabase_desc = "Alerta simulado 🧪"
+                    else:
+                        status_supabase_desc = "Alerta ativado 🚨"
 
             else:
                 print(
                     f"   🚨 LIMIAR EXCEDIDO "
                     f"({chuva_relevante}mm >= {tol}mm)! "
-                    "Inserindo alerta..."
+                    "Região ainda não cadastrada no banco — inserindo com status='alerta'..."
                 )
 
                 try:
@@ -1243,51 +1488,106 @@ def executar_rodada(
 
                     if not resultado:
                         raise InsercaoNaoConfirmada(
-                            "Supabase não confirmou a inserção do alerta."
+                            "Supabase não confirmou a inserção da região em alerta."
                         )
 
                 except Exception as e:
                     falhas_insercao += 1
-
-                    print(
-                        f"   ❌ Erro ao enviar alerta "
-                        f"ao Supabase: {e}"
-                    )
-
-                    status_supabase_desc = (
-                        "Erro no envio ❌"
-                    )
+                    print(f"   ❌ Erro ao inserir região no Supabase: {e}")
+                    status_supabase_desc = "Erro no envio ❌"
 
                 else:
-                    # Só chega aqui com inserção confirmada (ou simulada).
+                    novo_id = (
+                        resultado[0].get("id")
+                        if isinstance(resultado, list) and resultado and isinstance(resultado[0], dict)
+                        else None
+                    )
+                    regioes_banco.append({
+                        "id": novo_id,
+                        "latitude": ponto["latitude"],
+                        "longitude": ponto["longitude"],
+                        "status": "alerta",
+                        "origem": "cemaden",
+                    })
+
                     if mock_supabase:
                         alertas_simulados += 1
-
                         print(
-                            "   ✅ [MOCK] Alerta simulado "
+                            "   ✅ [MOCK] Região criada em 'alerta' "
                             f"para {ponto['endereco']}!"
                         )
+                        status_supabase_desc = "Alerta simulado 🧪"
+                    else:
+                        alertas_disparados += 1
+                        print(
+                            "   ✅ Região criada em 'alerta' no Supabase "
+                            f"para {ponto['endereco']}!"
+                        )
+                        status_supabase_desc = "Alerta ativado 🚨"
 
-                        status_supabase_desc = (
-                            "Alerta simulado 🧪"
+        else:
+            regioes_em_alerta = [
+                r for r in regioes_no_ponto
+                if r["status"] == "alerta"
+            ]
+
+            if regioes_em_alerta:
+                print(
+                    f"   🌤️ CLIMA NORMALIZADO "
+                    f"({chuva_relevante}mm < {tol}mm)! "
+                    "Mudando status da região para 'normal'..."
+                )
+
+                normalizou_todas = True
+
+                for reg in regioes_em_alerta:
+                    try:
+                        res_norm = atualizar_status_regiao_supabase(
+                            supabase_url,
+                            supabase_key,
+                            reg.get("id"),
+                            "normal",
+                            latitude=reg["latitude"],
+                            longitude=reg["longitude"],
+                            mock=mock_supabase
+                        )
+
+                        if not res_norm:
+                            raise AtualizacaoStatusNaoConfirmada(
+                                "Supabase não confirmou a normalização do status."
+                            )
+
+                    except Exception as e:
+                        falhas_atualizacao += 1
+                        normalizou_todas = False
+
+                        print(
+                            f"   ❌ Erro ao mudar status para 'normal' "
+                            f"(id={reg.get('id')}) no Supabase: {e}"
                         )
 
                     else:
-                        alertas_disparados += 1
+                        reg["status"] = "normal"
 
-                        print(
-                            "   ✅ Alerta gravado no Supabase "
-                            f"para {ponto['endereco']}!"
-                        )
+                        if mock_supabase:
+                            normalizacoes_simuladas += 1
+                            print(
+                                "   ✅ [MOCK] Status alterado para 'normal' "
+                                f"em {ponto['endereco']} (id={reg.get('id')})!"
+                            )
+                        else:
+                            regioes_normalizadas += 1
+                            print(
+                                "   ✅ Status alterado para 'normal' no Supabase "
+                                f"em {ponto['endereco']} (id={reg.get('id')})!"
+                            )
 
-                        status_supabase_desc = (
-                            "Alerta gravado 🚨"
-                        )
-
-                    coordenadas_ativas.append((
-                        ponto["latitude"],
-                        ponto["longitude"]
-                    ))
+                if not normalizou_todas:
+                    status_supabase_desc = "Erro ao normalizar ❌"
+                elif mock_supabase:
+                    status_supabase_desc = "Normalizado (mock) 🧪"
+                else:
+                    status_supabase_desc = "Normalizado 🌤️"
 
         pontos_avaliados.append({
             "bairro_regiao": ponto["bairro_regiao"],
@@ -1307,14 +1607,24 @@ def executar_rodada(
 
     print(
         "🏁 Verificação concluída. "
-        f"Alertas reais emitidos nesta rodada: {alertas_disparados}"
+        f"Regiões colocadas em alerta: {alertas_disparados} | "
+        f"Regiões voltadas a normal: {regioes_normalizadas}"
     )
 
     if alertas_simulados:
-        print(f"🧪 Alertas simulados (não gravados): {alertas_simulados}")
+        print(f"🧪 Ativações de alerta simuladas (mock): {alertas_simulados}")
+
+    if normalizacoes_simuladas:
+        print(
+            "🧪 Normalizações de status simuladas (mock): "
+            f"{normalizacoes_simuladas}"
+        )
 
     if falhas_insercao:
         print(f"❌ Falhas de inserção nesta rodada: {falhas_insercao}")
+
+    if falhas_atualizacao:
+        print(f"❌ Falhas de atualização de status nesta rodada: {falhas_atualizacao}")
 
     if pontos_sem_dados:
         print(
@@ -1344,7 +1654,10 @@ def executar_rodada(
                 "pontos_avaliados": pontos_avaliados,
                 "alertas_disparados": alertas_disparados,
                 "alertas_simulados": alertas_simulados,
+                "regioes_normalizadas": regioes_normalizadas,
+                "normalizacoes_simuladas": normalizacoes_simuladas,
                 "falhas_insercao": falhas_insercao,
+                "falhas_atualizacao": falhas_atualizacao,
                 "pontos_sem_dados": pontos_sem_dados,
                 "maior_chuva_24h": maior_chuva_geral_24h,
                 "maior_chuva_1h": maior_chuva_geral_1h,
@@ -1366,10 +1679,13 @@ def executar_rodada(
             )
 
     return _resultado_rodada(
-        ok=(falhas_insercao == 0),
+        ok=(falhas_insercao == 0 and falhas_atualizacao == 0),
         alertas_disparados=alertas_disparados,
         alertas_simulados=alertas_simulados,
+        regioes_normalizadas=regioes_normalizadas,
+        normalizacoes_simuladas=normalizacoes_simuladas,
         falhas_insercao=falhas_insercao,
+        falhas_atualizacao=falhas_atualizacao,
         pontos_sem_dados=len(pontos_sem_dados),
     )
 

@@ -41,6 +41,17 @@ const RAIO_RISCO_M = 150;
 // quando é necessário evitar uma região de risco.
 const OFFSET_FUGA = 0.003;
 
+// Direções alternativas de contorno para escapar de zonas alagadas ou interditadas.
+const VETORES_FUGA = [
+    [OFFSET_FUGA, OFFSET_FUGA],
+    [-OFFSET_FUGA, -OFFSET_FUGA],
+    [OFFSET_FUGA, -OFFSET_FUGA],
+    [-OFFSET_FUGA, OFFSET_FUGA]
+];
+
+// Intervalo de verificação periódica (fallback caso o Realtime WebSocket não esteja ativo).
+const INTERVALO_POLLING_ALERTAS_MS = 20000;
+
 // Define o intervalo de espera antes de executar uma pesquisa.
 // Esse tempo evita várias requisições enquanto o usuário está digitando.
 const DEBOUNCE_MS = 350;
@@ -1771,6 +1782,8 @@ export default function MapaABC() {
     const formatterRef = useRef(null);
 
     // Armazena as camadas de elementos gráficos do mapa.
+    const camadaZonasRef = useRef(null);
+    const camadaReportesRef = useRef(null);
     const camadaMarcadoresRef = useRef(null);
     const camadaRotasRef = useRef(null);
     const camadaRotulosRef = useRef(null);
@@ -1816,9 +1829,18 @@ export default function MapaABC() {
     // false: utiliza alternatives=true como alternativa de compatibilidade.
     const altNumericoRef = useRef(true);
 
-    // Guarda referências das funções de processamento e seleção de rotas.
+    // Guarda referências das funções de processamento, seleção e sincronização de alertas.
     const processarRotasRef = useRef(null);
     const selecionarRotaRef = useRef(null);
+    const sincronizarAlertasRef = useRef(null);
+    const assinaturaZonasRef = useRef(null);
+    const sincronizandoAlertasRef = useRef(false);
+    const syncPendenteRef = useRef(false);
+    const reportesOtimistasRef = useRef([]);
+    const emPerigoRef = useRef(false);
+    const bloqueadasRef = useRef([]);
+    const chegouRef = useRef(false);
+    const avisoTimerRef = useRef(null);
 
 
     // ───────────────────────── REFERÊNCIAS DO GPS E DA CÂMERA ─────────────────────────
@@ -1943,6 +1965,12 @@ export default function MapaABC() {
     // Indica se o usuário já chegou ao destino.
     const [chegou, setChegou] = useState(false);
 
+    // Banner dinâmico para avisar recálculos e mudanças de alerta em tempo real.
+    const [avisoTempoReal, setAvisoTempoReal] = useState('');
+
+    // Texto de anúncio acessível para leitores de tela (região aria-live).
+    const [anuncioAcessivel, setAnuncioAcessivel] = useState('');
+
 
     // ───────────────────────── ESTADOS DA CÂMERA ─────────────────────────
 
@@ -1985,6 +2013,42 @@ export default function MapaABC() {
         idxRotaRef.current = null;
 
     }, [rotaAtual]);
+
+    useEffect(() => {
+        emPerigoRef.current = emPerigo;
+    }, [emPerigo]);
+
+    useEffect(() => {
+        bloqueadasRef.current = bloqueadas;
+    }, [bloqueadas]);
+
+    useEffect(() => {
+        chegouRef.current = chegou;
+    }, [chegou]);
+
+    function anunciarTempoReal(mensagem) {
+        setAvisoTempoReal(mensagem);
+        setAnuncioAcessivel(mensagem);
+
+        if (
+            typeof document !== 'undefined' &&
+            typeof document.body?.ariaNotify === 'function'
+        ) {
+            try {
+                document.body.ariaNotify(mensagem);
+            } catch {
+                // Fallback garantido pela região aria-live="assertive" no DOM.
+            }
+        }
+
+        if (avisoTimerRef.current) {
+            clearTimeout(avisoTimerRef.current);
+        }
+
+        avisoTimerRef.current = setTimeout(() => {
+            setAvisoTempoReal('');
+        }, 12000);
+    }
 
 
     // ───────────────────────── CONTROLE DO ACOMPANHAMENTO DO MAPA ─────────────────────────
@@ -2203,49 +2267,49 @@ export default function MapaABC() {
                     };
                 }
 
-                // Cria um ponto alternativo próximo da zona de risco.
-                // Esse ponto funciona como um waypoint intermediário
-                // para tentar obrigar o roteador a contornar a região.
-                const fuga = L.latLng(
-                    zona.lat + OFFSET_FUGA,
-                    zona.lng + OFFSET_FUGA
-                );
-
-                try {
-
-                    // Solicita uma nova rota passando pela origem,
-                    // pelo ponto de fuga e pelo destino.
-                    // A opção semAlternativas evita solicitar outros caminhos.
-                    const novas = await rotearViaRouter(
-                        router,
-                        [alvo.inicio, fuga, alvo.fim],
-                        { semAlternativas: true }
+                // Tenta contornar a zona de risco testando múltiplos quadrantes de fuga
+                // para escapar tanto de zonas do CEMADEN quanto de reportes comunitários.
+                for (const [dLat, dLng] of VETORES_FUGA) {
+                    const fuga = L.latLng(
+                        zona.lat + dLat,
+                        zona.lng + dLng
                     );
 
-                    // Recupera a primeira rota recalculada.
-                    const nova = novas?.[0];
+                    try {
 
-                    // Verifica se o novo percurso existe e não atravessa
-                    // nenhuma das zonas de risco cadastradas.
-                    if (
-                        nova &&
-                        !encontrarColisao(nova.coordinates, zonas)
-                    ) {
-                        return {
-                            rota: nova,
-                            desviada: true,
-                            bloqueada: false
-                        };
+                        // Solicita uma nova rota passando pela origem,
+                        // pelo ponto de fuga e pelo destino.
+                        const novas = await rotearViaRouter(
+                            router,
+                            [alvo.inicio, fuga, alvo.fim],
+                            { semAlternativas: true }
+                        );
+
+                        // Recupera a primeira rota recalculada.
+                        const nova = novas?.[0];
+
+                        // Verifica se o novo percurso existe e não atravessa
+                        // nenhuma das zonas de risco cadastradas.
+                        if (
+                            nova &&
+                            !encontrarColisao(nova.coordinates, zonas)
+                        ) {
+                            return {
+                                rota: nova,
+                                desviada: true,
+                                bloqueada: false
+                            };
+                        }
+
+                    } catch (err) {
+
+                        // Registra no console eventuais erros durante
+                        // o cálculo do desvio.
+                        console.warn(
+                            'Falha ao recalcular o desvio:',
+                            err
+                        );
                     }
-
-                } catch (err) {
-
-                    // Registra no console eventuais erros durante
-                    // o cálculo do desvio.
-                    console.warn(
-                        'Falha ao recalcular o desvio:',
-                        err
-                    );
                 }
 
                 // Se não foi possível encontrar um desvio seguro,
@@ -2354,6 +2418,11 @@ export default function MapaABC() {
         // Se nenhuma alternativa válida foi encontrada,
         // informa que todas as opções apresentam risco.
         if (!lista.length) {
+
+            // Se o motorista já estava navegando, retorna ao itinerário para não esconder os controles.
+            if (faseRef.current === 'navegando') {
+                encerrarNavegacao();
+            }
 
             // Remove a rota atualmente selecionada.
             setRotaAtual(null);
@@ -2471,10 +2540,10 @@ export default function MapaABC() {
 
 
         // Cria uma camada para representar as zonas de risco automáticas.
-        const camadaZonas = L.layerGroup().addTo(map);
+        camadaZonasRef.current = L.layerGroup().addTo(map);
 
         // Cria uma camada independente para os reportes comunitários.
-        const camadaReportesComunitarios = L.layerGroup().addTo(map);
+        camadaReportesRef.current = L.layerGroup().addTo(map);
 
         // Cria e adiciona as camadas utilizadas para organizar
         // os marcadores, rotas, rótulos e trechos de transporte público.
@@ -2698,180 +2767,51 @@ export default function MapaABC() {
         });
 
 
-        // ───────────────────────── CARREGAMENTO DAS ZONAS DE RISCO ─────────────────────────
+        // ───────────────────────── SINCRONIZAÇÃO EM TEMPO REAL + POLLING ─────────────────────────
 
-        // Executa uma função assíncrona para consultar o banco de dados.
-        // As zonas de risco são armazenadas na tabela zonas_risco do Supabase.
-        (async () => {
+        // Carregamento inicial imediato de zonas de risco e reportes comunitários.
+        sincronizarAlertasRef.current?.({ motivo: 'inicial' });
 
-            // Consulta todos os registros da tabela zonas_risco.
-            const {
-                data,
-                error
-            } = await supabase
-                .from('zonas_risco')
-                .select('*');
-
-            if (error) {
-                console.error('Erro ao buscar zonas de risco:', error);
-                return;
-            }
-
-            const zonasValidas = (data || [])
-                .filter(zona => {
-                    if (zona.latitude == null || zona.longitude == null) {
-                        return false;
+        // Escuta alterações em tempo real via WebSocket (Supabase Realtime) nas duas tabelas.
+        const canalAlertas = supabase
+            .channel('mabc-alertas-tempo-real')
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'zonas_risco' },
+                () => {
+                    if (!cancelado) {
+                        sincronizarAlertasRef.current?.({ motivo: 'realtime_zonas' });
                     }
-
-                    const lat = Number(zona.latitude);
-                    const lng = Number(zona.longitude);
-
-                    return (
-                        Number.isFinite(lat) &&
-                        Number.isFinite(lng) &&
-                        lat >= -90 &&
-                        lat <= 90 &&
-                        lng >= -180 &&
-                        lng <= 180
-                    );
-                })
-                .map(zona => ({
-                    ...zona,
-                    lat: Number(zona.latitude),
-                    lng: Number(zona.longitude)
-                }));
-
-            if (cancelado) return;
-
-            camadaZonas.clearLayers();
-
-            zonasRiscoRef.current = zonasValidas;
-
-            if (!zonasValidas.length) {
-                console.info('Nenhuma zona de risco válida encontrada.');
-                return;
-            }
-
-            // ───────────────────────── DESENHO DAS ZONAS NO MAPA ─────────────────────────
-
-            zonasValidas.forEach((z) => {
-                const origem = z.origem || 'manual';
-
-                const ehTeste = origem === 'teste_integracao';
-                const ehCemaden = origem === 'cemaden';
-
-                const cor = ehTeste ? '#2563eb' : '#dc2626';
-
-                const titulo = ehTeste
-                    ? 'TESTE DE INTEGRAÇÃO — não representa risco real'
-                    : ehCemaden
-                        ? 'Alerta automático CEMADEN'
-                        : 'Zona de Alagamento — registro manual';
-
-                L.circle(
-                    [z.lat, z.lng],
-                    {
-                        color: cor,
-                        fillColor: cor,
-                        fillOpacity: 0.5,
-                        radius: RAIO_RISCO_M
+                }
+            )
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'community_reports' },
+                () => {
+                    if (!cancelado) {
+                        sincronizarAlertasRef.current?.({ motivo: 'realtime_reportes' });
                     }
-                )
-                    .bindPopup(titulo)
-                    .addTo(camadaZonas);
-            });
-        })();
+                }
+            )
+            .subscribe();
 
-        // ───────────────────── REPORTES COMUNITÁRIOS ─────────────────────
-
-        (async () => {
-
-            // Busca somente reportes ativos, publicados no mapa.
-            const { data, error } = await supabase
-                .from('community_reports')
-                .select(`
-            id,
-            lat,
-            lng,
-            tipo_incidente,
-            descricao,
-            created_at
-        `)
-                .eq('ativo', true)
-                .order('created_at', { ascending: false });
-
-            if (error) {
-                console.error('Erro ao buscar reportes comunitários:', error);
-                return;
+        // Fallback garantido via polling periódico (atualiza novos alertas e expirações de validade_ate).
+        const timerPolling = setInterval(() => {
+            if (
+                !cancelado &&
+                (typeof document === 'undefined' || document.visibilityState === 'visible')
+            ) {
+                sincronizarAlertasRef.current?.({ motivo: 'polling' });
             }
+        }, INTERVALO_POLLING_ALERTAS_MS);
 
-            const reportesValidos = (data || [])
-                .filter(reporte => {
-                    const lat = Number(reporte.lat);
-                    const lng = Number(reporte.lng);
-
-                    return (
-                        reporte.lat != null &&
-                        reporte.lng != null &&
-                        Number.isFinite(lat) &&
-                        Number.isFinite(lng) &&
-                        lat >= -90 &&
-                        lat <= 90 &&
-                        lng >= -180 &&
-                        lng <= 180
-                    );
-                })
-                .map(reporte => ({
-                    ...reporte,
-                    lat: Number(reporte.lat),
-                    lng: Number(reporte.lng)
-                }));
-
-            if (cancelado) return;
-
-            camadaReportesComunitarios.clearLayers();
-
-            reportesValidos.forEach(reporte => {
-
-                // Cria o conteúdo do popup sem interpretar a descrição como HTML.
-                const conteudo = document.createElement('div');
-
-                const titulo = document.createElement('strong');
-                titulo.textContent = `📍 ${reporte.tipo_incidente}`;
-
-                const descricao = document.createElement('p');
-                descricao.textContent =
-                    reporte.descricao || 'Sem descrição adicional.';
-
-                const dataRegistro = document.createElement('small');
-                dataRegistro.textContent = new Date(
-                    reporte.created_at
-                ).toLocaleString('pt-BR');
-
-                conteudo.appendChild(titulo);
-                conteudo.appendChild(descricao);
-                conteudo.appendChild(dataRegistro);
-
-                // Marcador individual do reporte comunitário.
-                L.circleMarker(
-                    [reporte.lat, reporte.lng],
-                    {
-                        radius: 8,
-                        color: '#1d4ed8',
-                        fillColor: '#3b82f6',
-                        fillOpacity: 0.9,
-                        weight: 2
-                    }
-                )
-                    .bindPopup(conteudo)
-                    .addTo(camadaReportesComunitarios);
-            });
-
-            console.info(
-                `Reportes comunitários carregados: ${reportesValidos.length}`
-            );
-
-        })();
+        // Atualiza imediatamente quando o motorista desbloqueia a tela ou volta para a aba.
+        const aoMudarVisibilidade = () => {
+            if (!cancelado && document.visibilityState === 'visible') {
+                sincronizarAlertasRef.current?.({ motivo: 'visibilidade' });
+            }
+        };
+        document.addEventListener('visibilitychange', aoMudarVisibilidade);
 
 
         // ───────────────────────── LIMPEZA DO COMPONENTE ─────────────────────────
@@ -2884,6 +2824,14 @@ export default function MapaABC() {
             // Informa às operações assíncronas que o componente foi desmontado.
             cancelado = true;
 
+            clearInterval(timerPolling);
+            document.removeEventListener('visibilitychange', aoMudarVisibilidade);
+            supabase.removeChannel(canalAlertas);
+
+            if (avisoTimerRef.current) {
+                clearTimeout(avisoTimerRef.current);
+            }
+
             // Remove o mapa e seus elementos associados,
             // liberando os recursos utilizados pelo Leaflet.
             map.remove();
@@ -2893,6 +2841,8 @@ export default function MapaABC() {
             // Isso evita que o componente continue apontando para objetos que já foram destruídos.
             mapRef.current = null;
             routingRef.current = null;
+            camadaZonasRef.current = null;
+            camadaReportesRef.current = null;
             camadaMarcadoresRef.current = null;
             camadaRotasRef.current = null;
             camadaRotulosRef.current = null;
@@ -2904,6 +2854,339 @@ export default function MapaABC() {
         // Executa a limpeza quando o componente é desmontado.
     }, []);
 
+    // ───── Sincronização de alertas (zonas_risco + community_reports) e recálculo ao vivo ─────
+
+    async function sincronizarAlertasMapa({ relatoRecemCriado = null } = {}) {
+        if (relatoRecemCriado) {
+            const lat = Number(relatoRecemCriado.lat);
+            const lng = Number(relatoRecemCriado.lng);
+
+            if (
+                Number.isFinite(lat) &&
+                Number.isFinite(lng) &&
+                lat >= -90 && lat <= 90 &&
+                lng >= -180 && lng <= 180
+            ) {
+                reportesOtimistasRef.current = [
+                    {
+                        ...relatoRecemCriado,
+                        lat,
+                        lng,
+                        expiraLocalMs: Date.now() + 60000
+                    },
+                    ...reportesOtimistasRef.current.filter(
+                        (item) => item.id !== relatoRecemCriado.id
+                    )
+                ];
+            }
+        }
+
+        if (sincronizandoAlertasRef.current) {
+            syncPendenteRef.current = true;
+            return;
+        }
+
+        sincronizandoAlertasRef.current = true;
+
+        try {
+            const agora = new Date();
+            const agoraIso = agora.toISOString();
+            const agoraMs = agora.getTime();
+
+            const [resZonas, resReportes] = await Promise.all([
+                supabase
+                    .from('zonas_risco')
+                    .select('*')
+                    .eq('status', 'alerta'),
+                supabase
+                    .from('community_reports')
+                    .select(`
+                        id,
+                        lat,
+                        lng,
+                        tipo_incidente,
+                        descricao,
+                        created_at,
+                        validade_ate,
+                        status_moderacao
+                    `)
+                    .eq('ativo', true)
+                    .or(`validade_ate.is.null,validade_ate.gt.${agoraIso}`)
+                    .order('created_at', { ascending: false })
+            ]);
+
+            if (!mapRef.current) return;
+
+            if (resZonas.error) {
+                console.error('Erro ao buscar zonas de risco:', resZonas.error);
+            }
+
+            if (resReportes.error) {
+                console.error('Erro ao buscar reportes comunitários:', resReportes.error);
+            }
+
+            // 1. Exibe apenas regiões vulneráveis cujo status atual no banco seja 'alerta'.
+            const zonasValidas = (!resZonas.error ? (resZonas.data || []) : [])
+                .filter((zona) => {
+                    if (zona.latitude == null || zona.longitude == null) {
+                        return false;
+                    }
+
+                    const statusNorm = String(zona.status || '').trim().toLowerCase();
+                    if (statusNorm !== 'alerta') {
+                        return false;
+                    }
+
+                    const lat = Number(zona.latitude);
+                    const lng = Number(zona.longitude);
+
+                    return (
+                        Number.isFinite(lat) &&
+                        Number.isFinite(lng) &&
+                        lat >= -90 && lat <= 90 &&
+                        lng >= -180 && lng <= 180
+                    );
+                })
+                .map((zona) => ({
+                    ...zona,
+                    lat: Number(zona.latitude),
+                    lng: Number(zona.longitude)
+                }));
+
+            // 2. Filtra reportes comunitários ativos e dentro do prazo de validade (validade_ate > agora).
+            const reportesDoBanco = (!resReportes.error ? (resReportes.data || []) : [])
+                .filter((reporte) => {
+                    const lat = Number(reporte.lat);
+                    const lng = Number(reporte.lng);
+
+                    if (
+                        reporte.lat == null ||
+                        reporte.lng == null ||
+                        !Number.isFinite(lat) ||
+                        !Number.isFinite(lng) ||
+                        lat < -90 || lat > 90 ||
+                        lng < -180 || lng > 180
+                    ) {
+                        return false;
+                    }
+
+                    const statusMod = String(reporte.status_moderacao || '').trim().toLowerCase();
+                    if (statusMod === 'rejeitado') {
+                        return false;
+                    }
+
+                    if (reporte.validade_ate) {
+                        const validadeMs = new Date(reporte.validade_ate).getTime();
+                        if (Number.isFinite(validadeMs) && validadeMs <= agoraMs) {
+                            return false;
+                        }
+                    }
+
+                    return true;
+                })
+                .map((reporte) => ({
+                    ...reporte,
+                    lat: Number(reporte.lat),
+                    lng: Number(reporte.lng)
+                }));
+
+            // 3. Mescla reportes recém-enviados localmente caso haja latência de replicação.
+            const idsBanco = new Set(reportesDoBanco.map((r) => String(r.id)));
+            reportesOtimistasRef.current = reportesOtimistasRef.current.filter(
+                (item) => item.expiraLocalMs > agoraMs && !idsBanco.has(String(item.id))
+            );
+
+            const reportesValidos = [
+                ...reportesOtimistasRef.current,
+                ...reportesDoBanco
+            ];
+
+            // 4. Redesenha os círculos de zonas_risco (vermelhos / teste).
+            const camadaZonas = camadaZonasRef.current;
+            if (camadaZonas) {
+                camadaZonas.clearLayers();
+
+                zonasValidas.forEach((z) => {
+                    const origemZona = z.origem || 'manual';
+                    const ehTeste = origemZona === 'teste_integracao';
+                    const ehCemaden = origemZona === 'cemaden';
+                    const cor = ehTeste ? '#2563eb' : '#dc2626';
+
+                    const titulo = ehTeste
+                        ? 'TESTE DE INTEGRAÇÃO — não representa risco real'
+                        : ehCemaden
+                            ? 'Alerta automático CEMADEN'
+                            : 'Zona de Alagamento — registro manual';
+
+                    L.circle(
+                        [z.lat, z.lng],
+                        {
+                            color: cor,
+                            fillColor: cor,
+                            fillOpacity: 0.5,
+                            radius: RAIO_RISCO_M
+                        }
+                    )
+                        .bindPopup(titulo)
+                        .addTo(camadaZonas);
+                });
+            }
+
+            // 5. Redesenha os marcadores azuis de reportes comunitários e seu raio de atenção.
+            const camadaReportes = camadaReportesRef.current;
+            if (camadaReportes) {
+                camadaReportes.clearLayers();
+
+                reportesValidos.forEach((reporte) => {
+                    const conteudo = document.createElement('div');
+
+                    const titulo = document.createElement('strong');
+                    titulo.textContent = `📍 ${reporte.tipo_incidente}`;
+
+                    const descricao = document.createElement('p');
+                    descricao.textContent =
+                        reporte.descricao || 'Sem descrição adicional.';
+
+                    const notaDesvio = document.createElement('p');
+                    notaDesvio.style.fontSize = '12px';
+                    notaDesvio.style.color = '#1d4ed8';
+                    notaDesvio.style.margin = '4px 0';
+                    notaDesvio.textContent = '↪ As rotas desviam automaticamente deste ponto.';
+
+                    const dataRegistro = document.createElement('small');
+                    dataRegistro.textContent = new Date(
+                        reporte.created_at
+                    ).toLocaleString('pt-BR');
+
+                    conteudo.appendChild(titulo);
+                    conteudo.appendChild(descricao);
+                    conteudo.appendChild(notaDesvio);
+                    conteudo.appendChild(dataRegistro);
+
+                    // Halo sutil indicando o raio de 150m evitado pelo roteador.
+                    L.circle(
+                        [reporte.lat, reporte.lng],
+                        {
+                            color: '#2563eb',
+                            fillColor: '#3b82f6',
+                            fillOpacity: 0.08,
+                            opacity: 0.45,
+                            weight: 1,
+                            dashArray: '4, 6',
+                            radius: RAIO_RISCO_M,
+                            interactive: false
+                        }
+                    ).addTo(camadaReportes);
+
+                    // Marcador individual clicável do reporte comunitário.
+                    L.circleMarker(
+                        [reporte.lat, reporte.lng],
+                        {
+                            radius: 8,
+                            color: '#1d4ed8',
+                            fillColor: '#3b82f6',
+                            fillOpacity: 0.9,
+                            weight: 2
+                        }
+                    )
+                        .bindPopup(conteudo)
+                        .addTo(camadaReportes);
+                });
+            }
+
+            // 6. Unifica zonas oficiais + reportes comunitários ativos para o motor de desvio de rotas.
+            const zonasUnificadas = [
+                ...zonasValidas,
+                ...reportesValidos.map((r) => ({
+                    id: `rep-${r.id}`,
+                    lat: r.lat,
+                    lng: r.lng,
+                    origem: 'comunidade',
+                    tipo_incidente: r.tipo_incidente
+                }))
+            ];
+
+            zonasRiscoRef.current = zonasUnificadas;
+
+            // 7. Verifica se o conjunto de alertas ativos mudou para recalcular rotas em andamento.
+            const novaAssinatura = zonasUnificadas
+                .map((z) => `${z.origem || 'm'}:${z.lat.toFixed(5)},${z.lng.toFixed(5)}`)
+                .sort()
+                .join('|');
+
+            const assinaturaAnterior = assinaturaZonasRef.current;
+            assinaturaZonasRef.current = novaAssinatura;
+
+            if (!rotaRef.current) return;
+
+            const coordenadasAtuais = rotaAtualRef.current?.coordenadas;
+            const colisaoNaRota = coordenadasAtuais?.length
+                ? encontrarColisao(coordenadasAtuais, zonasUnificadas)
+                : null;
+
+            // Se a rota já foi traçada antes da primeira carga terminar e houver colisão, recalcula.
+            if (assinaturaAnterior === null) {
+                if (colisaoNaRota) {
+                    calcular(rotaRef.current.inicio, rotaRef.current.fim);
+                }
+                return;
+            }
+
+            // Em atualizações ao vivo (Realtime, polling ou novo reporte), reage apenas se houve mudança.
+            if (assinaturaAnterior !== novaAssinatura) {
+                if (faseRef.current === 'navegando' && !chegouRef.current) {
+                    if (colisaoNaRota) {
+                        anunciarTempoReal(
+                            'Novo alerta de alagamento ou ocorrência detectado no seu caminho! Recalculando rota segura automaticamente.'
+                        );
+
+                        const posAtual = ultimaPosRef.current;
+                        if (posAtual) {
+                            setOrigem({
+                                texto: 'Minha localização',
+                                coord: posAtual
+                            });
+                            calcular(
+                                L.latLng(posAtual.lat, posAtual.lng),
+                                rotaRef.current.fim
+                            );
+                        } else {
+                            calcular(
+                                rotaRef.current.inicio,
+                                rotaRef.current.fim
+                            );
+                        }
+                    } else if (emPerigoRef.current) {
+                        anunciarTempoReal(
+                            'Atualização nos alertas da região! Verificando novas rotas seguras.'
+                        );
+                        calcular(rotaRef.current.inicio, rotaRef.current.fim);
+                    }
+                } else if (faseRef.current === 'itinerario') {
+                    if (
+                        colisaoNaRota ||
+                        emPerigoRef.current ||
+                        bloqueadasRef.current.length > 0
+                    ) {
+                        anunciarTempoReal(
+                            colisaoNaRota
+                                ? 'Novo alerta surgiu no trajeto planejado! Rotas recalculadas com desvio seguro.'
+                                : 'Condições de alerta atualizadas na região! Rotas recalculadas automaticamente.'
+                        );
+                        calcular(rotaRef.current.inicio, rotaRef.current.fim);
+                    }
+                }
+            }
+        } finally {
+            sincronizandoAlertasRef.current = false;
+
+            if (syncPendenteRef.current && mapRef.current) {
+                syncPendenteRef.current = false;
+                sincronizarAlertasRef.current?.({ motivo: 'fila' });
+            }
+        }
+    }
+
     // ───── Atualização das referências das funções ─────
 
     // Mantém as referências atualizadas com as versões mais recentes das funções.
@@ -2912,6 +3195,7 @@ export default function MapaABC() {
     useEffect(() => {
         processarRotasRef.current = processarRotas;
         selecionarRotaRef.current = selecionarRota;
+        sincronizarAlertasRef.current = sincronizarAlertasMapa;
     });
 
     // ───── Limpeza geral dos recursos ─────
@@ -4689,10 +4973,63 @@ export default function MapaABC() {
                             resultado.relato?.id
                         );
 
+                        // Atualiza imediatamente o mapa e recalcula rotas afetadas sem precisar dar F5.
+                        await sincronizarAlertasRef.current?.({
+                            relatoRecemCriado: {
+                                id: resultado.relato?.id || `local-${Date.now()}`,
+                                lat: Number(dados.latitude),
+                                lng: Number(dados.longitude),
+                                tipo_incidente: String(
+                                    dados.categoria_nome || dados.categoria || 'Ocorrência'
+                                ),
+                                descricao: String(dados.descricao || ''),
+                                created_at:
+                                    resultado.relato?.created_at || new Date().toISOString(),
+                                validade_ate: resultado.relato?.validade_ate || null,
+                                status_moderacao:
+                                    resultado.relato?.status_moderacao || 'pendente',
+                                ativo: true
+                            }
+                        });
+
                         return resultado.relato;
                     }}
 
                 />
+
+                {/* Região viva pré-populada para leitores de tela (fallback acessível para ariaNotify). */}
+                {anuncioAcessivel && (
+                    <p className="mabc-sr-only">Avisos de navegação em tempo real</p>
+                )}
+                <div className="mabc-sr-only" aria-live="assertive">
+                    {anuncioAcessivel}
+                </div>
+
+                {/* Banner dinâmico exibido quando um novo alerta recalcula a rota ao vivo. */}
+                {avisoTempoReal && !emPerigo && (
+                    <div
+                        className="mabc-aviso-vivo"
+                        role="region"
+                        aria-label="Avisos de rota em tempo real"
+                        onMouseEnter={() => {
+                            if (avisoTimerRef.current) clearTimeout(avisoTimerRef.current);
+                        }}
+                        onFocus={() => {
+                            if (avisoTimerRef.current) clearTimeout(avisoTimerRef.current);
+                        }}
+                    >
+                        <Icone nome="warning" size={20} />
+                        <span>{avisoTempoReal}</span>
+                        <button
+                            type="button"
+                            className="mabc-aviso-fechar"
+                            onClick={() => setAvisoTempoReal('')}
+                            aria-label="Fechar aviso"
+                        >
+                            <Icone nome="close" size={16} />
+                        </button>
+                    </div>
+                )}
 
                 {/* Botão para alternar entre visão superior 2D e visão imersiva 3D. */}
                 {fase === 'navegando' && (
@@ -5874,7 +6211,75 @@ const CSS = `
     max-height: 38vh;
 }
 
-/* ───── Alerta de bloqueio ───── */
+/* ───── Alerta de bloqueio e avisos em tempo real ───── */
+
+/* Oculta visualmente mantendo acessível a leitores de tela. */
+.mabc-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Banner de recálculo automático quando novos alertas surgem ao vivo. */
+.mabc-aviso-vivo {
+    position: absolute;
+    bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+
+    width: min(560px, calc(100% - 32px));
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    font-size: 14px;
+    line-height: 1.4;
+    color: #92400e;
+
+    background: #fffbeb;
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.mabc-aviso-vivo > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.mabc-aviso-fechar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(217, 119, 6, 0.14);
+    color: #92400e;
+    cursor: pointer;
+}
+
+.mabc-aviso-fechar:hover,
+.mabc-aviso-fechar:focus-visible {
+    background: rgba(217, 119, 6, 0.26);
+    outline: 2px solid #b45309;
+    outline-offset: 2px;
+}
 
 /* Exibe um alerta destacado quando não há desvios seguros. */
 .mabc-alerta {

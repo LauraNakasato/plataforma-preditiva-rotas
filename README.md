@@ -8,7 +8,11 @@ Aplicativo de navegação e roteamento inteligente (PWA) focado no **Grande ABC 
 
 ## 🚀 Funcionalidades
 
-- **Prevenção Ativa de Alagamentos:** Consulta zonas de risco cadastradas e recalcula trajetos automaticamente caso a rota cruze pontos críticos.
+- **Prevenção Ativa de Alagamentos em Tempo Real:**
+  - **Regiões Vulneráveis + CEMADEN (`zonas_risco`):** As regiões historicamente vulneráveis ficam cadastradas no banco e têm seu `status` alternado automaticamente pelo `alert_service` entre `'normal'` (ocultas no mapa) e `'alerta'` (exibidas em vermelho no mapa com raio de 150m) conforme o volume de chuva nas estações próximas.
+  - **Alertas Comunitários Imediatos (`community_reports`):** Relatos enviados pelos usuários (com foto comprimida automaticamente em **WebP** no navegador) entram no mapa **imediatamente ao serem denunciados**, têm validade automática de 4 horas (`validade_ate`) e também desviam rotas automaticamente.
+  - **Recálculo Ao Vivo em Andamento:** Sincronização contínua via **Supabase Realtime (WebSocket) + Polling a cada 20s**. Se um novo alerta surgir no caminho de quem já está dirigindo, o app avisa na tela e recalcula a rota segura a partir do GPS atual sem precisar recarregar a página.
+- **Proteção Fail-Fast de Ambiente:** Bloqueia preventivamente a compilação (`next build`) e a execução (`next dev` / `next start`) caso `SUPABASE_SERVICE_ROLE_KEY` não esteja configurada, evitando falhas internas `HTTP 500`.
 - **Múltiplos Modos de Transporte:** Perfis dedicados para **Carro**, **A pé**, **Bicicleta** e **Transporte Público** (rota multimodal simulada com caminhada, ônibus e trem/metrô).
 - **Busca Rápida e Localizada:** Autocomplete via Photon com delimitação geográfica (Bounding Box) restrita ao ABC.
 - **Navegação GPS em Tempo Real:**
@@ -38,31 +42,52 @@ flowchart TD
     J -->|Sim| K[ALERTA VERMELHO: Área sem desvios seguros]
 ```
 
-1. **Dados em Tempo Real:** O app consome do **Supabase** (`zonas_risco`) os pontos de inundação cadastrados.
-2. **Checagem Geométrica:** Calcula a menor distância entre cada segmento do trajeto e os centros das áreas de risco.
-3. **Desvio Silencioso:** Se houver colisão (< 150m), cria um ponto de fuga silencioso (`OFFSET_FUGA = 0.003`) que obriga o motor OSRM a contornar o obstáculo.
-4. **Alerta de Bloqueio:** Se nenhuma alternativa puder evitar o alagamento, a interface sinaliza bloqueio total da região.
+1. **Duas Fontes Dinâmicas no Supabase:**
+   - **`zonas_risco` (Monitoramento Climático CEMADEN):** Guarda a lista permanente de regiões vulneráveis. O `alert_service` consulta os pluviômetros próximos e atualiza (`PATCH`) o campo `status` para `'alerta'` quando chove acima da tolerância e de volta para `'normal'` quando o clima estabiliza. O mapa exibe e evita apenas registros com `status = 'alerta'`.
+   - **`community_reports` (Denúncias dos Usuários):** Gravados com `ativo = true` assim que enviados pelo botão **Reportar** (sem exigir aprovação prévia para aparecer no mapa), permanecendo ativos enquanto `validade_ate > agora`.
+2. **Sincronização Contínua sem `F5`:** O mapa atualiza imediatamente após o envio de um relato, escuta eventos `INSERT`/`UPDATE`/`DELETE` via **Supabase Realtime** e mantém um *polling* periódico a cada 20s como *fallback*.
+3. **Checagem Geométrica e Desvio Multidirecional:** Calcula a menor distância entre cada segmento da rota e todos os alertas ativos (oficiais e comunitários). Se houver colisão (< 150m), aplica vetores de fuga (`OFFSET_FUGA = 0.003` em múltiplos quadrantes) obrigando o OSRM a contornar a área afetada — inclusive recalculando automaticamente rotas de motoristas já em navegação.
+4. **Alerta de Bloqueio:** Se nenhuma alternativa puder evitar os pontos ativos, a interface sinaliza bloqueio total da região.
 
 ---
 
-## 🗄️ Esquema do Banco de Dados (Supabase / alert_service)
+## 🗄️ Esquema do Banco de Dados (Supabase)
 
-O frontend consulta os pontos de alagamento via `@supabase/supabase-js` através da consulta:
+O frontend sincroniza continuamente os alertas ativos através de `@supabase/supabase-js`:
 ```javascript
-const { data, error } = await supabase.from('zonas_risco').select('*');
+// 1. Regiões vulneráveis atualmente em estado de alerta climático
+supabase.from('zonas_risco').select('*').eq('status', 'alerta');
+
+// 2. Relatos comunitários ativos e dentro da janela de validade
+supabase.from('community_reports')
+  .select('id, lat, lng, tipo_incidente, descricao, created_at, validade_ate, status_moderacao')
+  .eq('ativo', true)
+  .or(`validade_ate.is.null,validade_ate.gt.${agoraIso}`);
 ```
 
-Para alimentar esse banco com o serviço autônomo de alertas (`alert_service`), a tabela segue o contrato abaixo:
-
-### Tabela: `zonas_risco`
+### Tabela 1: `zonas_risco` (Regiões Vulneráveis Monitoradas pelo CEMADEN)
 
 | Campo | Tipo | Obrigatório | Descrição | Exemplo |
 |---|---|---|---|---|
-| `latitude` | `numeric` / `float8` / `text` | **Sim** | Latitude decimal (WGS84) do ponto crítico | `-23.674` |
-| `longitude` | `numeric` / `float8` / `text` | **Sim** | Longitude decimal (WGS84) do ponto crítico | `-46.546` |
-| `status` | `text` | Não | Estado do ponto (ex: `"alerta"`, `"risco"`) | `"alerta"` |
-| `id` | `int8` (PK auto-increment) | Automático | Identificador único do registro gerado pelo banco | `1` |
-| `created_at` | `timestamptz` | Automático | Data/hora do registro (padrão: `now()`) | `2026-11-01T01:45:39.507Z` |
+| `id` | `int8` (PK) | Automático | Identificador único da região vulnerável | `2` |
+| `latitude` | `float8` / `numeric` | **Sim** | Latitude decimal (WGS84) da região vulnerável | `-23.6335` |
+| `longitude` | `float8` / `numeric` | **Sim** | Longitude decimal (WGS84) da região vulnerável | `-46.5598` |
+| `status` | `text` | **Sim** | `'alerta'` (visível no mapa) ou `'normal'` (monitorando sem risco) | `'normal'` |
+| `origem` | `text` | Não | Origem da última atualização (`'cemaden'`, `'manual'`) | `'cemaden'` |
+| `created_at` | `timestamptz` | Automático | Data/hora de cadastro da região | `2026-11-26T22:29:08Z` |
+
+### Tabela 2: `community_reports` (Relatos Imediatos de Usuários)
+
+| Campo | Tipo | Obrigatório | Descrição | Exemplo |
+|---|---|---|---|---|
+| `id` | `uuid` (PK) | Automático | Identificador único do relato | `'681aaa1a-...'` |
+| `lat` / `lng` | `float8` | **Sim** | Coordenadas geográficas da ocorrência reportada | `-23.6569` / `-46.5361` |
+| `tipo_incidente` | `text` | **Sim** | Categoria reportada (`Alagamento`, `Via interditada`, etc.) | `'Alagamento'` |
+| `descricao` | `text` | Não | Detalhes opcionais informados pelo cidadão | `'Água cobrindo a faixa'` |
+| `foto_path` | `text` | Não | Caminho da foto comprimida em WebP no bucket privado | `'relatos/uuid.webp'` |
+| `ativo` | `boolean` | **Sim** | `true` já no envio para exibição imediata no mapa | `true` |
+| `status_moderacao`| `text` | Não | `'pendente'`, `'aprovado'` ou `'rejeitado'` | `'pendente'` |
+| `validade_ate` | `timestamptz` | Não | Expiração automática do alerta (padrão: `+4 horas`) | `2026-12-03T04:00:00Z` |
 
 ---
 
@@ -85,21 +110,26 @@ Para alimentar esse banco com o serviço autônomo de alertas (`alert_service`),
 plataforma-preditiva-rotas/
 ├── alert_service/         # SERVIÇO DE MONITORAMENTO E ALERTAS (Python)
 │   ├── .env.example       # Modelo de variáveis de ambiente (CEMADEN, Supabase)
-│   ├── alert.py           # Motor de cálculo espacial (raio 3km) e inserção
+│   ├── alert.py           # Motor espacial (3km) e transição de status ('alerta'/'normal')
 │   └── main.py            # Ponto de entrada do serviço
 ├── app/
+│   ├── api/reportes/      # APIs de envio de relatos comunitários e votação
 │   ├── layout.tsx         # Metadados PWA, fontes e tema
 │   ├── page.tsx           # Ponto de entrada (carrega MapaABC via dynamic import)
-│   ├── MapaABC.js         # Núcleo: mapa Leaflet, OSRM, GPS, câmera 3D e desvios
-│   ├── supabase.js        # Cliente de conexão com o banco Supabase
+│   ├── MapaABC.js         # Núcleo: mapa, Realtime/polling, GPS, câmera 3D e desvios
+│   ├── supabase.js        # Cliente público de conexão com o Supabase
 │   └── globals.css        # Estilos globais
 ├── components/
-│   └── InterfaceEnchentes.tsx  # Componente complementar de alertas da Defesa Civil
-├── documentacao/          # DADOS E ESPECIFICAÇÕES
-│   ├── alagamentos_abc_historico.csv
-│   ├── cemaden_swagger.json
-│   ├── pluviometros_santo_andre.csv
-│   └── vulnerabilidade_alagamentos_santo_andre.csv
+│   ├── BotaoReporte.jsx       # Formulário flutuante de denúncia comunitária
+│   └── InterfaceEnchentes.tsx # Componente complementar de alertas da Defesa Civil
+├── src/lib/supabase/
+│   ├── admin.js           # Cliente administrativo (service_role) para rotas de escrita
+│   └── validateEnv.ts     # Validador fail-fast que impede build/dev sem chaves
+├── utils/
+│   └── imageCompressor.js # Compressor de fotos para WebP no navegador antes do upload
+├── documentacao/          # DADOS HISTÓRICOS, PLUVIÔMETROS E RELATÓRIO TÉCNICO
+├── instrumentation.ts     # Validação de ambiente no startup do servidor Next.js
+├── .env.example           # Modelo de variáveis de ambiente da aplicação web
 └── public/
     ├── manifest.json      # Configuração PWA para instalação mobile
     └── icon.png           # Ícone do aplicativo
@@ -110,6 +140,12 @@ plataforma-preditiva-rotas/
 ## 🏁 Como Executar
 
 ### 1. Aplicação Web (Next.js)
+
+Antes de iniciar ou compilar o servidor, copie `.env.example` para `.env.local` e preencha `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e **obrigatoriamente** `SUPABASE_SERVICE_ROLE_KEY` (sem ela o servidor aborta na largada com alerta explicativo para evitar erros `HTTP 500`):
+
+```bash
+cp .env.example .env.local
+```
 
 #### Com Bun
 ```bash

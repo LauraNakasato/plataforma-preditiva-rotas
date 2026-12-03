@@ -8,9 +8,11 @@ Serviço autônomo em Python para monitoramento contínuo das estações pluviom
 
 - **Autenticação Automática no CEMADEN SGAA**: Não é necessário gerar ou colar tokens manualmente. Com `CEMADEN_EMAIL` e `CEMADEN_PASSWORD` definidos no `.env`, o serviço autentica automaticamente via SGAA e renova o JWT token sempre que expirar (HTTP 401).
 - **Mapeamento Espacial (Haversine)**: Relaciona cada ponto vulnerável de Santo André às estações pluviométricas dentro de um raio de influência (padrão: 3.0 km).
-- **Integração com Supabase**: Consulta áreas ativas e insere novos registros de alerta na tabela `public.zonas_risco`.
+- **Ciclo Dinâmico de Status no Supabase (`'normal'` ↔ `'alerta'`)**: As regiões vulneráveis permanecem cadastradas permanentemente na tabela `public.zonas_risco`. A cada rodada:
+  - Se a chuva nas estações próximas atingir ou superar a tolerância do ponto (`max(chuva_1h, chuva_24h * 0.5) >= tolerancia_mm`), o serviço executa `PATCH` mudando `status = 'alerta'` (fazendo o círculo vermelho aparecer ao vivo no mapa e desviar rotas). Caso uma região nova do CSV ainda não exista no banco, ela é criada via `POST` já em `'alerta'`.
+  - Quando a chuva normaliza abaixo da tolerância (com medições válidas das estações), o serviço executa `PATCH` alterando `status = 'normal'`, ocultando o alerta no mapa sem apagar o cadastro da região vulnerável.
 - **Geração Automática de Relatórios em PDF**: A cada rodada, gera um relatório visual formatado (`relatorio_alertas.pdf`) com suporte a emojis, cards de resumo, tabelas de risco e status das rotas.
-- **Modo Mock Seguro**: A flag `MOCK_SUPABASE=true` simula inserções locais com logs detalhados, permitindo testes sem chave `service_role`.
+- **Modo Mock Seguro**: A flag `MOCK_SUPABASE=true` simula as atualizações de status (`PATCH`) e inserções locais com logs detalhados, permitindo testes completos sem chave `service_role`.
 
 ---
 
